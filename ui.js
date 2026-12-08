@@ -1,6 +1,8 @@
-/* ClippingNorth – interaktivitet: scroll, räknare, tilt, kalkylator, Ctrl+K, tema, konfetti */
+/* ClippingNorth – designlager v2: typsnitt, startsidans klipp, kalkylator, Ctrl+K, tema */
 (() => {
-  if (!document.querySelector('link[href^="ui.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'ui.css?v=1'; document.head.appendChild(l); }
+  const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
+  if (!document.querySelector('link[href*="family=Archivo"]')) addCss('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=2');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -9,7 +11,7 @@
   const cfg = window.CN_CONFIG;
   const sb = cfg && window.supabase ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: false } }) : null;
   let camps = [];
-  const loadCamps = async () => { if (!sb) return; const { data } = await sb.from('campaigns').select('id,game,gplat,rate,left_amt,title').eq('status', 'open').order('rate', { ascending: false }); camps = data || []; };
+  const loadCamps = async () => { if (!sb) return; const { data } = await sb.from('campaigns').select('id,game,gplat,rate,left_amt,title,cover,cap').eq('status', 'open').order('rate', { ascending: false }); camps = data || []; };
 
   /* Tema */
   const SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
@@ -17,45 +19,9 @@
   try { const t = localStorage.getItem('cn-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   const themeIcon = () => (document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches)) ? SUN : MOON;
 
-  /* Scroll: header, progress, steg-linje */
-  const bar = document.createElement('div'); bar.id = 'cn-progress'; document.body.appendChild(bar);
-  const onScroll = () => {
-    const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-    bar.style.width = (p * 100) + '%'; document.body.classList.toggle('scrolled', h.scrollTop > 8);
-    $$('.step').forEach(s => { const r = s.getBoundingClientRect(), vh = innerHeight; s.style.setProperty('--sp', Math.max(0, Math.min(100, (vh * .65 - r.top) / r.height * 100)) + '%'); });
-  };
+  /* Steg-linjen följer scroll */
+  const onScroll = () => { $$('.step').forEach(st => { const r = st.getBoundingClientRect(); st.style.setProperty('--sp', Math.max(0, Math.min(100, (innerHeight * .65 - r.top) / r.height * 100)) + '%'); }); };
   addEventListener('scroll', onScroll, { passive: true });
-
-  /* Avslöjanden */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
-  const reveal = () => { if (reduce) return; $$('.step,.stats>div,.faq details,.how h2,.faq h2,.bsec h2,.grid3>.card,.price>*').forEach((el, i) => { if (el.dataset.rv) return; el.dataset.rv = 1; el.classList.add('cn-rv'); el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); }); };
-
-  /* Räknare */
-  const countIO = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; countIO.unobserve(e.target);
-    const el = e.target, m = el.textContent.match(/^(\d[\d  ]*\d|\d)(.*)$/); if (!m) return;
-    const end = +m[1].replace(/\D/g, ''), suf = m[2], t0 = performance.now();
-    const f = t => { const k = Math.min(1, (t - t0) / 1100); el.textContent = num(end * (1 - (1 - k) ** 3)) + suf; if (k < 1) requestAnimationFrame(f); };
-    if (!reduce) requestAnimationFrame(f);
-  }), { threshold: .6 });
-  const counters = () => $$('.stats b,.kpis b').forEach(b => { if (b.dataset.ct) return; b.dataset.ct = 1; if (/^\d/.test(b.textContent.trim())) countIO.observe(b); });
-
-  /* Tilt + spotlight */
-  document.addEventListener('pointermove', e => {
-    const c = e.target.closest && e.target.closest('.cc,.banner'); if (!c || reduce || e.pointerType !== 'mouse') return;
-    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
-    c.style.transform = `perspective(900px) rotateX(${(.5 - y) * 5}deg) rotateY(${(x - .5) * 6}deg) translateY(-4px)`;
-  });
-  document.addEventListener('pointerout', e => { const c = e.target.closest && e.target.closest('.cc,.banner'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
-
-  /* Ripple */
-  document.addEventListener('pointerdown', e => {
-    const b = e.target.closest && e.target.closest('.btn'); if (!b || reduce) return;
-    const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height), i = document.createElement('i');
-    i.className = 'cn-ripple'; i.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`;
-    b.appendChild(i); setTimeout(() => i.remove(), 650);
-  });
 
   /* Konfetti vid lyckade händelser */
   function confetti() {
@@ -67,19 +33,30 @@
     requestAnimationFrame(f);
   }
   let lastToast = '';
-  const watchToast = () => { const t = $('#toast'); if (!t || t.style.display === 'none') { lastToast = ''; return; } if (t.textContent !== lastToast) { lastToast = t.textContent; if (/Välkommen|inlämnat|är med i kampanjen|Ansökan är skickad|Godkänt|godkänd|på väg/.test(lastToast)) confetti(); } };
+  const watchToast = () => { const t = $('#toast'); if (!t || t.style.display === 'none') { lastToast = ''; return; } if (t.textContent !== lastToast) { lastToast = t.textContent; if (/Välkommen|Ansökan är skickad|på väg till ditt bankkonto/.test(lastToast)) confetti(); } };
 
-  /* Startsidan */
+  /* Startsidan: vänsterställd rubrik + ett klipp */
   function home() {
-    const hero = $('#v-home .hero'); if (!hero || hero.dataset.ui) return; hero.dataset.ui = 1;
-    hero.insertAdjacentHTML('afterbegin', '<div class="cn-aurora" aria-hidden="true"><i></i><i></i><i></i></div>');
-    const h1 = hero.querySelector('h1'); if (h1 && !h1.querySelector('.cn-grad')) h1.innerHTML = h1.innerHTML.replace('klippa spel', '<span class="cn-grad">klippa spel</span>');
-    const n = camps.length;
-    h1.insertAdjacentHTML('beforebegin', `<div class="cn-badge"><span class="cn-dot"></span>${n ? `<b>${n}</b> öppna kampanjer just nu` : 'Nya kampanjer varje vecka'}</div>`);
-    if (n) {
-      const items = camps.map(c => `<a href="#k-${esc(c.id)}"><i style="background:${PCOL[c.gplat] || '#7c4dff'}"></i>${esc(c.game)} <b>${c.rate} kr / 1 000</b></a>`).join('');
-      hero.querySelector('.ctas').insertAdjacentHTML('afterend', `<div class="cn-ticker" aria-label="Öppna kampanjer"><div>${items}${items}${n < 4 ? items + items : ''}</div></div>`);
+    const hero = $('#v-home .hero'); if (!hero || hero.dataset.ui === '1') return; hero.dataset.ui = '1';
+    hero.classList.add('cn-h');
+    const h1 = hero.querySelector('h1'), lead = hero.querySelector('.lead'), ctas = hero.querySelector('.ctas'), tabsRow = ctas && ctas.nextElementSibling;
+    if (!h1 || !ctas) return;
+    let left = hero.querySelector('.cn-left');
+    if (!left) { left = document.createElement('div'); left.className = 'cn-left'; hero.prepend(left); left.append(h1, lead, ctas); if (tabsRow) { tabsRow.classList.add('cn-tabsrow'); hero.append(tabsRow); } }
+    left.querySelector('.cn-ticker')?.remove(); hero.querySelector('.cn-clip')?.remove();
+    if (camps.length) {
+      const items = camps.map(c => `<a href="#k-${esc(c.id)}"><i style="background:${PCOL[c.gplat] || '#6a3cf5'}"></i>${esc(c.game)} <b>${c.rate} kr / 1 000</b></a>`).join('');
+      ctas.insertAdjacentHTML('afterend', `<div class="cn-ticker" aria-label="Öppna kampanjer"><div>${items.repeat(camps.length < 4 ? 4 : 2)}</div></div>`);
     }
+    const c = camps.find(x => x.cover) || camps[0];
+    const clip = document.createElement('a'); clip.className = 'cn-clip'; clip.href = c ? '#k-' + c.id : '#kampanjer';
+    clip.setAttribute('aria-label', c ? `Kampanj: ${c.game}` : 'Kampanjer');
+    clip.innerHTML = (c && c.cover ? `<img src="${esc(c.cover)}" alt="">` : '<div class="fallback"></div>') +
+      `<div class="top"><span class="rec"><i></i>Klipp</span><span>0:00 / 0:30</span></div>
+       <div class="bot"><div class="g">${esc(c ? c.game : 'Din nästa kampanj')}</div>
+       ${c ? `<span class="pay">${c.rate} kr per 1 000 visningar</span>` : ''}
+       <div class="tl"><i></i></div><div class="cuts"><span>Hook</span><span>Gameplay</span><span>Spelets namn</span></div></div>`;
+    hero.insertBefore(clip, hero.querySelector('.cn-tabsrow'));
   }
 
   /* Kalkylator på kampanjsidan */
@@ -142,9 +119,9 @@
 
   /* Kör efter varje omritning */
   let q = false;
-  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); reveal(); counters(); calc(); watchToast(); onScroll(); }); };
+  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); onScroll(); }); };
   new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const tEl = $('#toast'); if (tEl) new MutationObserver(watchToast).observe(tEl, { attributes: true, childList: true, characterData: true, subtree: true });
-  loadCamps().then(() => { const h = $('#v-home .hero'); if (h) { h.dataset.ui = ''; h.querySelector('.cn-aurora')?.remove(); h.querySelector('.cn-badge')?.remove(); h.querySelector('.cn-ticker')?.remove(); } tick(); });
+  loadCamps().then(() => { const h = $('#v-home .hero'); if (h) h.dataset.ui = ''; tick(); });
   tick();
 })();
