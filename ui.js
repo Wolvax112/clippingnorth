@@ -32,6 +32,7 @@
     let n = 0; const f = () => { g.clearRect(0, 0, cv.width, cv.height); P.forEach(p => { p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += .2; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); g.restore(); }); if (++n < 140) requestAnimationFrame(f); else cv.remove(); };
     requestAnimationFrame(f);
   }
+  document.addEventListener('cn-confetti', confetti);
   let lastToast = '';
   const watchToast = () => { const t = $('#toast'); if (!t || t.style.display === 'none') { lastToast = ''; return; } if (t.textContent !== lastToast) { lastToast = t.textContent; if (/Welcome|Application sent|on its way to your bank/.test(lastToast)) confetti(); } };
 
