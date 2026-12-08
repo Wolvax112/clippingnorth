@@ -102,7 +102,7 @@ header .wrap{display:flex;align-items:center;gap:30px;height:72px}
 </style>
 <div class="wrap hero">
   <h1>Get paid to clip games.</h1>
-  <p class="lead">Clip game streamers and new games and get paid for every verified view. No followers needed.</p>
+  <p class="lead">Make clips of new games and get paid for every verified view. No followers needed.</p>
   <div class="ctas"><a class="btn p" href="#signup">Sign up</a><a class="btn g" href="#campaigns">Browse campaigns</a></div>
   <div><div class="tabs" role="tablist" aria-label="How it works">
     <button role="tab" aria-selected="true" id="tb-find" aria-controls="tp-find">Find</button><button role="tab" aria-selected="false" id="tb-post" aria-controls="tp-post">Post</button><button role="tab" aria-selected="false" id="tb-earn" aria-controls="tp-earn">Earn</button>
@@ -132,7 +132,7 @@ header .wrap{display:flex;align-items:center;gap:30px;height:72px}
   <h2>Built to get you paid.</h2>
   <div class="step"><div><div class="num">01</div><h3>Campaigns from game creators and studios.</h3><p>Read the brief, see the pay and how much budget is left.</p></div>
     <div class="card"><div style="display:flex;justify-content:space-between"><span class="note" style="font-weight:600">Live campaign</span><span class="pill">Open</span></div><h4 style="font-size:22px;margin:10px 0">Frostfall – launch campaign</h4><div class="kv"><span>Payments</span><b>18 SEK / 1,000</b></div><div class="kv"><span>Budget</span><b>40,000 SEK</b></div><a class="btn p" href="#campaigns" style="width:100%;margin-top:10px">Join campaign</a></div></div>
-  <div class="step"><div><div class="num">02</div><h3>Post on your own accounts.</h3><p>Clip the best moments, post on your TikTok, Instagram or YouTube and submit the link.</p></div>
+  <div class="step"><div><div class="num">02</div><h3>Post on your own accounts.</h3><p>Clip the game, post on your TikTok, Instagram or YouTube and submit the link.</p></div>
     <div class="card"><span class="note" style="font-weight:600">Your submissions</span><div class="kv"><span>@yourclips, TikTok</span><b><span class="tag ok">Approved</span></b></div><div class="kv"><span>@yourclips, Reels</span><b><span class="tag ok">Approved</span></b></div><div class="kv"><span>@yourclips, Shorts</span><b><span class="tag w">In review</span></b></div></div></div>
   <div class="step"><div><div class="num">03</div><h3>Verified views, fast payouts.</h3><p>Once your clip is approved, its views count and your balance grows.</p></div>
     <div class="card"><span class="note" style="font-weight:600">Balance</span><div style="font-size:42px;font-weight:900;letter-spacing:-.04em">1,480 SEK</div><a class="btn p" href="#panel" style="width:100%;margin-top:10px">Go to dashboard</a></div></div>
@@ -163,10 +163,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .res p{color:#bbb8c9;font-size:14px}
 </style>
 <div class="bhero"><div class="wall" id="wall" aria-hidden="true"></div>
-  <div class="wrap"><h1>Own <span>the For You page.</span></h1><p>For game creators and studios. Launch a campaign and clippers post your best moments or your game across hundreds of accounts.</p><a class="btn p" href="#new-campaign">Apply for a campaign</a></div></div>
+  <div class="wrap"><h1>Own <span>the For You page.</span></h1><p>For game creators and studios. Launch a campaign and clippers post your game across hundreds of accounts.</p><a class="btn p" href="#new-campaign">Apply for a campaign</a></div></div>
 <div class="wrap bsec"><h2>How it works for game creators and studios.</h2>
   <div class="grid3">
-    <div class="card"><div class="num">01</div><h3>Apply</h3><p>Tell us about your channel or game, what should be clipped and your budget.</p></div>
+    <div class="card"><div class="num">01</div><h3>Apply</h3><p>Tell us about your game, what should be clipped and your budget.</p></div>
     <div class="card"><div class="num">02</div><h3>Fund the budget</h3><p>Once we approve your application you fund the budget. Anything unused is refunded.</p></div>
     <div class="card"><div class="num">03</div><h3>Clippers post</h3><p>Clippers post on TikTok, Shorts and Reels. Every clip is reviewed before it counts.</p></div>
   </div></div>
@@ -294,7 +294,7 @@ footer h5{margin:0 0 12px;font-size:14px;font-weight:800}footer a,footer span{di
 footer p{color:var(--mute);font-size:14px;max-width:34ch;margin-top:12px}
 </style>
 <footer><div class="wrap">
-  <div><a class="logo" href="#"><svg style="width:30px;height:27px"><use href="#logo"/></svg>ClippingNorth</a><p>Turn your clips into income. Campaigns from game creators, paid per view.</p></div>
+  <div><a class="logo" href="#"><svg style="width:30px;height:27px"><use href="#logo"/></svg>ClippingNorth</a><p>Clip new games. Get paid per view.</p></div>
   <div><h5>Platform</h5><a href="#campaigns">Campaigns</a><a href="#creators">For creators and studios</a><a href="#new-campaign">Create campaign</a></div>
   <div><h5>Account</h5><a href="#signup">Sign up</a><a href="#login">Log in</a><a href="#panel">Dashboard</a><a href="#profile">My profile</a></div>
   <div><h5>More</h5><a href="#terms">Terms</a><span>hej@clippingnorth.com</span></div>
@@ -604,7 +604,7 @@ function panelAdmin(u){let tab='apps';
   <div>${tab==='apps'?(R.length?`<div style="display:grid;gap:12px">${R.map(appCard).join('')}</div>`:'<div class="empty">No new applications.</div>'):tab==='clips'?reviewHTML(M):tab==='views'?viewsHTML(D.subs.filter(s=>s.status==='approved'&&s.plat!=='youtube')):`<div class="cgrid">${D.camps.map(c=>`<a class="cc" href="#k-${esc(c.id)}"><div class="art">${art(c)}</div><div class="meta"><b>${esc(c.title)}</b><span>${cstat[c.status]||''}</span></div></a>`).join('')}</div>`}</div>`;
   $$('.ptabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
   $$('[data-ap]').forEach(b=>b.onclick=async()=>{if(await act(sb.from('campaigns').update({status:'pay',admin_note:''}).eq('id',b.dataset.ap),'Application approved. The creator can now fund the budget.'))V.panel()});
-  $$('[data-dn]').forEach(b=>b.onclick=()=>{const box=b.parentElement;box.innerHTML=`<select class="rs" aria-label="Reason" style="min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:14px Poppins,system-ui,sans-serif;padding:0 8px"><option>Channel couldn’t be verified</option><option>Not enough material to clip</option><option>The brief is unclear</option><option>Content breaks the rules</option></select><button class="btn bad s" data-dc>Confirm</button>`;
+  $$('[data-dn]').forEach(b=>b.onclick=()=>{const box=b.parentElement;box.innerHTML=`<select class="rs" aria-label="Reason" style="min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:14px Poppins,system-ui,sans-serif;padding:0 8px"><option>Game couldn’t be verified</option><option>Not enough material to clip</option><option>The brief is unclear</option><option>Content breaks the rules</option></select><button class="btn bad s" data-dc>Confirm</button>`;
    box.querySelector('[data-dc]').onclick=async()=>{if(await act(sb.from('campaigns').update({status:'denied',admin_note:box.querySelector('.rs').value}).eq('id',b.dataset.dn),'Application declined. The creator can see the reason.'))V.panel()}});
   bindReview(draw)};
  draw()}
@@ -640,7 +640,7 @@ V.profil=pid=>{const u=me();let p=pid?user(pid):u;if(!p){if(!u){location.hash='l
   <label for="en">Name</label><input id="en" maxlength="30" value="${esc(p.name)}">
   <label for="eh">Username</label><input id="eh" maxlength="24" value="${esc(p.handle)}">
   <label for="eb">About you</label><textarea id="eb" maxlength="200">${esc(p.bio||'')}</textarea>
-  <label for="es">Link to your channel</label><input id="es" maxlength="80" value="${esc(p.plats||'')}" placeholder="twitch.tv/yourname">
+  <label for="es">Link</label><input id="es" maxlength="80" value="${esc(p.plats||'')}" placeholder="tiktok.com/@yourname">
   <div><div style="font-weight:700;font-size:14px;margin-bottom:8px">Profile color</div><div class="colors" id="ec">${COLORS.map(c=>`<button type="button" style="background:${c}" data-c="${c}" aria-label="Color ${c}" aria-pressed="${c===col}"></button>`).join('')}</div></div>
   <label class="chk"><input type="checkbox" id="ea" ${p.adult?'checked':''}> I’m 18 or older</label>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" type="submit">Save</button><button class="btn g" type="button" id="ex">Cancel</button></div><p class="err" id="ee" role="status"></p></form></div>`;
