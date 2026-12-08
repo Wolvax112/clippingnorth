@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,11 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: fet, peppig och ärlig – en fungerande demo av en klipp-plattform, tydligt märkt som demo.
-   IDEA: logans uppåtpil – klipp som får dig att växa. Kreatörer lägger upp kampanjer, klippare skickar in klipp, kreatören godkänner, saldot växer.
-   PICTURE: kampanjbanners med stort namn och belopp, panel med kort, profiler med initialer.
-   COLOUR and TYPE: ljusgrå grund, svart text, logans lila; mörk kreatörssida och kampanjsida. Poppins 800–900.
-   LAYOUT: startsida som Reach, sedan app-vyer: kampanjer, kampanjsida, panel, profil, skapa kampanj, konto. */
 :root{color-scheme:light dark;--bg:light-dark(#f5f5f8,#0d0d12);--card:light-dark(#fff,#18171f);--ink:light-dark(#121118,#f3f2f7);--mute:light-dark(#5c5a68,#a09eae);--line:light-dark(#e3e1ea,#2b2936);--acc:light-dark(#6d3cff,#8f6bff);--accsoft:light-dark(#efe9ff,#24194a);--ok:light-dark(#0f8a5f,#4fd1a0);--oksoft:light-dark(#dff5ec,#123528);--warn:light-dark(#a86400,#f5b44a);--warnsoft:light-dark(#fff1d9,#3a2a10);--bad:light-dark(#c62845,#ff6b82);--badsoft:light-dark(#fde6ea,#3a1620);--glow:0 14px 30px -12px color-mix(in srgb,var(--acc) 75%,transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -57,7 +52,7 @@ header .wrap{display:flex;align-items:center;gap:30px;height:72px}
  .nav.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--card);border-bottom:2px solid var(--line);padding:8px max(4vw,16px)}.nav.open a{padding:12px 0;border:0;color:var(--ink)}}
 </style>
 <header id="hdr"><div class="wrap">
-  <a class="logo" href="#" aria-label="ClippingNorth, start"><svg><use href="#logo"/></svg><span>ClippingNorth</span></a>
+  <a class="logo" href="#" aria-label="ClippingNorth, home"><svg><use href="#logo"/></svg><span>ClippingNorth</span></a>
   <nav class="nav" id="nav"></nav>
   <div class="right" id="right"></div>
 </div></header>
@@ -106,46 +101,46 @@ header .wrap{display:flex;align-items:center;gap:30px;height:72px}
 .faq p{padding:0 20px 18px;color:var(--mute)}
 </style>
 <div class="wrap hero">
-  <h1>Få betalt för att klippa spel.</h1>
-  <p class="lead">Klipp spelstreamers och nya spel och tjäna pengar på varje verifierad visning. Du behöver inga följare.</p>
-  <div class="ctas"><a class="btn p" href="#skapa-konto">Skapa konto</a><a class="btn g" href="#kampanjer">Upptäck kampanjer</a></div>
-  <div><div class="tabs" role="tablist" aria-label="Så funkar det">
-    <button role="tab" aria-selected="true" id="tb-find" aria-controls="tp-find">Hitta</button><button role="tab" aria-selected="false" id="tb-post" aria-controls="tp-post">Posta</button><button role="tab" aria-selected="false" id="tb-earn" aria-controls="tp-earn">Tjäna</button>
+  <h1>Get paid to clip games.</h1>
+  <p class="lead">Clip game streamers and new games and get paid for every verified view. No followers needed.</p>
+  <div class="ctas"><a class="btn p" href="#signup">Sign up</a><a class="btn g" href="#campaigns">Browse campaigns</a></div>
+  <div><div class="tabs" role="tablist" aria-label="How it works">
+    <button role="tab" aria-selected="true" id="tb-find" aria-controls="tp-find">Find</button><button role="tab" aria-selected="false" id="tb-post" aria-controls="tp-post">Post</button><button role="tab" aria-selected="false" id="tb-earn" aria-controls="tp-earn">Earn</button>
   </div></div>
 </div>
 <div class="wrap">
   <div class="tp" id="tp-find" role="tabpanel" aria-labelledby="tb-find">
-    <div class="rail" id="rail" tabindex="0" aria-label="Kampanjer"></div>
-    <div class="railnav"><button type="button" id="rp" aria-label="Föregående">←</button><a class="more" href="#kampanjer">Se alla kampanjer →</a><button type="button" id="rn" aria-label="Nästa">→</button></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Campaigns"></div>
+    <div class="railnav"><button type="button" id="rp" aria-label="Previous">←</button><a class="more" href="#campaigns">See all campaigns →</a><button type="button" id="rn" aria-label="Next">→</button></div>
   </div>
   <div class="tp" id="tp-post" role="tabpanel" aria-labelledby="tb-post" hidden>
-    <div class="card box"><p style="color:var(--mute);font-weight:500">Klistra in ett klipp du har postat och se vad det hade tjänat.</p>
-      <form class="paste" id="pf" novalidate><input id="pl" type="url" placeholder="https://tiktok.com/@du/video/…" aria-label="Länk till klipp"><button class="btn p" type="submit">Se vad du tjänar</button></form>
+    <div class="card box"><p style="color:var(--mute);font-weight:500">Paste a clip you’ve posted and see what it would have earned.</p>
+      <form class="paste" id="pf" novalidate><input id="pl" type="url" placeholder="https://tiktok.com/@you/video/…" aria-label="Clip link"><button class="btn p" type="submit">See what you’d earn</button></form>
       <div class="est" id="est" role="status" style="margin-top:14px"></div></div>
   </div>
   <div class="tp" id="tp-earn" role="tabpanel" aria-labelledby="tb-earn" hidden>
-    <div class="card payout"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--mute)"><span>Din utbetalning efter avgift</span><span class="pill">Live-kampanj</span></div><div class="n" id="pn">0 kr</div></div>
-    <a class="btn p" href="#kampanjer" style="margin-top:22px">Börja klippa</a>
+    <div class="card payout"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--mute)"><span>Your payout after fees</span><span class="pill">Live campaign</span></div><div class="n" id="pn">0 SEK</div></div>
+    <a class="btn p" href="#campaigns" style="margin-top:22px">Start clipping</a>
   </div>
 </div>
 <div class="wrap stats">
-  <div><b>10 %</b><span>avgift, bara på det du faktiskt tjänar</span></div>
-  <div><b class="k">0 kr</b><span>att gå med, och inga följare krävs</span></div>
-  <div><b>3</b><span>plattformar: TikTok, YouTube Shorts och Instagram Reels</span></div>
+  <div><b>10%</b><span>fee, only on what you actually earn</span></div>
+  <div><b class="k">0 SEK</b><span>to join, and no followers needed</span></div>
+  <div><b>3</b><span>platforms: TikTok, YouTube Shorts and Instagram Reels</span></div>
 </div>
 <div class="wrap how">
-  <h2>Byggt för att du ska få betalt.</h2>
-  <div class="step"><div><div class="num">01</div><h3>Kampanjer från spelkreatörer och spelföretag.</h3><p>Läs briefen, se betalningen och hur mycket som är kvar.</p></div>
-    <div class="card"><div style="display:flex;justify-content:space-between"><span class="note" style="font-weight:600">Live-kampanj</span><span class="pill">Öppen</span></div><h4 style="font-size:22px;margin:10px 0">Frostfall – lanseringskampanj</h4><div class="kv"><span>Betalning</span><b>18 kr / 1 000</b></div><div class="kv"><span>Budget</span><b>40 000 kr</b></div><a class="btn p" href="#kampanjer" style="width:100%;margin-top:10px">Gå med i kampanjen</a></div></div>
-  <div class="step"><div><div class="num">02</div><h3>Posta på dina egna konton.</h3><p>Klipp de bästa ögonblicken, posta på ditt TikTok, Instagram eller YouTube och lämna in länken.</p></div>
-    <div class="card"><span class="note" style="font-weight:600">Dina inlämningar</span><div class="kv"><span>@dinaklipp, TikTok</span><b><span class="tag ok">Godkänt</span></b></div><div class="kv"><span>@dinaklipp, Reels</span><b><span class="tag ok">Godkänt</span></b></div><div class="kv"><span>@dinaklipp, Shorts</span><b><span class="tag w">Granskas</span></b></div></div></div>
-  <div class="step"><div><div class="num">03</div><h3>Verifierade visningar, snabb utbetalning.</h3><p>När kreatören godkänner ditt klipp räknas visningarna och ditt saldo växer.</p></div>
-    <div class="card"><span class="note" style="font-weight:600">Saldo</span><div style="font-size:42px;font-weight:900;letter-spacing:-.04em">1 480 kr</div><a class="btn p" href="#panel" style="width:100%;margin-top:10px">Till din panel</a></div></div>
+  <h2>Built to get you paid.</h2>
+  <div class="step"><div><div class="num">01</div><h3>Campaigns from game creators and studios.</h3><p>Read the brief, see the pay and how much budget is left.</p></div>
+    <div class="card"><div style="display:flex;justify-content:space-between"><span class="note" style="font-weight:600">Live campaign</span><span class="pill">Open</span></div><h4 style="font-size:22px;margin:10px 0">Frostfall – launch campaign</h4><div class="kv"><span>Payments</span><b>18 SEK / 1,000</b></div><div class="kv"><span>Budget</span><b>40,000 SEK</b></div><a class="btn p" href="#campaigns" style="width:100%;margin-top:10px">Join campaign</a></div></div>
+  <div class="step"><div><div class="num">02</div><h3>Post on your own accounts.</h3><p>Clip the best moments, post on your TikTok, Instagram or YouTube and submit the link.</p></div>
+    <div class="card"><span class="note" style="font-weight:600">Your submissions</span><div class="kv"><span>@yourclips, TikTok</span><b><span class="tag ok">Approved</span></b></div><div class="kv"><span>@yourclips, Reels</span><b><span class="tag ok">Approved</span></b></div><div class="kv"><span>@yourclips, Shorts</span><b><span class="tag w">In review</span></b></div></div></div>
+  <div class="step"><div><div class="num">03</div><h3>Verified views, fast payouts.</h3><p>Once your clip is approved, its views count and your balance grows.</p></div>
+    <div class="card"><span class="note" style="font-weight:600">Balance</span><div style="font-size:42px;font-weight:900;letter-spacing:-.04em">1,480 SEK</div><a class="btn p" href="#panel" style="width:100%;margin-top:10px">Go to dashboard</a></div></div>
 </div>
-<div class="wrap"><div class="faq" id="faq"><h2>Innan du frågar …</h2></div></div>
+<div class="wrap"><div class="faq" id="faq"><h2>Before you ask</h2></div></div>
 </section>
 
-<!-- ================= FÖR KREATÖRER ================= -->
+<!-- ================= CREATORS ================= -->
 <section class="view" id="v-kreatorer" hidden>
 <style>
 .bhero{position:relative;min-height:min(86vh,760px);background:#09080d;color:#fff;overflow:hidden;display:flex;align-items:flex-end}
@@ -168,32 +163,32 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 .res p{color:#bbb8c9;font-size:14px}
 </style>
 <div class="bhero"><div class="wall" id="wall" aria-hidden="true"></div>
-  <div class="wrap"><h1>Äg <span>For You-sidan.</span></h1><p>För spelkreatörer och spelföretag. Lägg upp en kampanj, så postar klippare dina bästa ögonblick eller ditt spel på hundratals konton.</p><a class="btn p" href="#ny-kampanj">Ansök om kampanj</a></div></div>
-<div class="wrap bsec"><h2>Så funkar det för spelkreatörer och spelföretag.</h2>
+  <div class="wrap"><h1>Own <span>the For You page.</span></h1><p>For game creators and studios. Launch a campaign and clippers post your best moments or your game across hundreds of accounts.</p><a class="btn p" href="#new-campaign">Apply for a campaign</a></div></div>
+<div class="wrap bsec"><h2>How it works for game creators and studios.</h2>
   <div class="grid3">
-    <div class="card"><div class="num">01</div><h3>Ansök</h3><p>Berätta om din kanal eller ditt spel, vad som ska klippas och vilken budget du har.</p></div>
-    <div class="card"><div class="num">02</div><h3>Betala in budgeten</h3><p>När vi har godkänt ansökan betalar du in budgeten. Det som inte används får du tillbaka.</p></div>
-    <div class="card"><div class="num">03</div><h3>Klippare postar</h3><p>Klippare postar på TikTok, Shorts och Reels. Vi eller du godkänner varje klipp innan det räknas.</p></div>
+    <div class="card"><div class="num">01</div><h3>Apply</h3><p>Tell us about your channel or game, what should be clipped and your budget.</p></div>
+    <div class="card"><div class="num">02</div><h3>Fund the budget</h3><p>Once we approve your application you fund the budget. Anything unused is refunded.</p></div>
+    <div class="card"><div class="num">03</div><h3>Clippers post</h3><p>Clippers post on TikTok, Shorts and Reels. Every clip is reviewed before it counts.</p></div>
   </div></div>
 <div class="wrap bsec" style="padding-top:0"><div class="price">
-  <div><h2>Räkna på din budget.</h2><p style="color:var(--mute);margin:14px 0 26px;font-weight:500">Räkneexempel, inget löfte om resultat.</p>
+  <div><h2>Estimate your budget.</h2><p style="color:var(--mute);margin:14px 0 26px;font-weight:500">An estimate, not a guarantee of results.</p>
     <div class="sl"><label for="bb">Budget <output id="bbo"></output></label><input id="bb" type="range" min="1000" max="50000" step="500" value="5000"></div>
-    <div class="sl"><label for="br">Betalning per 1 000 visningar <output id="bro"></output></label><input id="br" type="range" min="2" max="30" step="1" value="8"></div></div>
-  <div class="res" aria-live="polite"><span style="font-weight:600">Din budget räcker till ungefär</span><b id="bv">0</b><span style="font-weight:600">visningar</span><p id="bf" style="margin-top:14px"></p></div>
+    <div class="sl"><label for="br">Pay per 1,000 views <output id="bro"></output></label><input id="br" type="range" min="2" max="30" step="1" value="8"></div></div>
+  <div class="res" aria-live="polite"><span style="font-weight:600">Your budget covers roughly</span><b id="bv">0</b><span style="font-weight:600">views</span><p id="bf" style="margin-top:14px"></p></div>
 </div></div>
 </section>
 
 <!-- ================= VILLKOR ================= -->
 <section class="view" id="v-villkor" hidden>
 <div class="wrap" style="max-width:760px;padding-top:clamp(40px,6vw,80px);padding-bottom:80px">
-  <h1 style="font-size:clamp(38px,6vw,64px);font-weight:900">Villkor i korthet</h1>
-  <span class="tag w" style="margin-top:14px">Utkast, inte juridiskt granskat</span>
+  <h1 style="font-size:clamp(38px,6vw,64px);font-weight:900">Terms in brief</h1>
+  <span class="tag w" style="margin-top:14px">Draft, not legally reviewed</span>
   <div style="color:var(--mute)">
-  <h2 style="font-size:22px;margin:30px 0 8px;color:var(--ink)">Vem får vara med</h2><p>Kampanjer får bara läggas upp av spelkreatörer och spelföretag. Du kan skapa konto och klippa från 13 år. Uttag kräver 18 år, eller att en målsman står för utbetalningskontot.</p>
-  <h2 style="font-size:22px;margin:30px 0 8px;color:var(--ink)">Klipp och visningar</h2><p>Klippen ska vara egna, med text, kommentar eller redigering. Köpta visningar leder till avslag och avstängning. Visningar läses från plattformen.</p>
-  <h2 style="font-size:22px;margin:30px 0 8px;color:var(--ink)">Betalning</h2><p>ClippingNorth behåller 10 % av det klipparen tjänar. Kreatörer och företag betalar in hela budgeten via vår betalpartner innan kampanjen startar. Det som inte används återbetalas när kampanjen avslutas. Du verifierar dig hos vår betalpartner vid första uttaget.</p>
-  <h2 style="font-size:22px;margin:30px 0 8px;color:var(--ink)">Tvister</h2><p>Avslås ett klipp ser du skälet och kan överklaga inom sju dagar.</p>
-  <h2 style="font-size:22px;margin:30px 0 8px;color:var(--ink)">Det vi inte tillåter</h2><p>Kampanjer för gambling eller spelreklam, och klipp som trakasserar eller vilseleder.</p></div>
+  <h2 style="font-size:22px;margin:30px 0 8px;color:var(--ink)">Who can join</h2><p>Only game creators and studios can post campaigns. You can sign up and clip from age 13. Withdrawals require you to be 18, or a parent or guardian to own the payout account.</p>
+  <h2 style="font-size:22px;margin:30px 0 8px;color:var(--ink)">Clips and views</h2><p>Clips must be your own work, with text, commentary or editing. Bought views lead to rejection and a ban. Views are read from the platform.</p>
+  <h2 style="font-size:22px;margin:30px 0 8px;color:var(--ink)">Payments</h2><p>ClippingNorth keeps 10% of what clippers earn. Creators and studios fund the full budget through our payment partner before the campaign starts. Anything unused is refunded when the campaign ends. You verify your identity with our payment partner on your first withdrawal.</p>
+  <h2 style="font-size:22px;margin:30px 0 8px;color:var(--ink)">Disputes</h2><p>If a clip is rejected you’ll see why and can appeal within seven days.</p>
+  <h2 style="font-size:22px;margin:30px 0 8px;color:var(--ink)">What we don’t allow</h2><p>Gambling campaigns, and clips that harass or mislead.</p></div>
 </div>
 </section>
 
@@ -299,10 +294,10 @@ footer h5{margin:0 0 12px;font-size:14px;font-weight:800}footer a,footer span{di
 footer p{color:var(--mute);font-size:14px;max-width:34ch;margin-top:12px}
 </style>
 <footer><div class="wrap">
-  <div><a class="logo" href="#"><svg style="width:30px;height:27px"><use href="#logo"/></svg>ClippingNorth</a><p>Gör dina klipp till inkomst. Kampanjer från nordiska kreatörer, betalt för visningarna.</p></div>
-  <div><h5>Plattformen</h5><a href="#kampanjer">Kampanjer</a><a href="#kreatorer">För kreatörer och företag</a><a href="#ny-kampanj">Skapa kampanj</a></div>
-  <div><h5>Konto</h5><a href="#skapa-konto">Skapa konto</a><a href="#logga-in">Logga in</a><a href="#panel">Panel</a><a href="#profil">Min profil</a></div>
-  <div><h5>Övrigt</h5><a href="#villkor">Villkor</a><span>hej@clippingnorth.com</span></div>
+  <div><a class="logo" href="#"><svg style="width:30px;height:27px"><use href="#logo"/></svg>ClippingNorth</a><p>Turn your clips into income. Campaigns from game creators, paid per view.</p></div>
+  <div><h5>Platform</h5><a href="#campaigns">Campaigns</a><a href="#creators">For creators and studios</a><a href="#new-campaign">Create campaign</a></div>
+  <div><h5>Account</h5><a href="#signup">Sign up</a><a href="#login">Log in</a><a href="#panel">Dashboard</a><a href="#profile">My profile</a></div>
+  <div><h5>More</h5><a href="#terms">Terms</a><span>hej@clippingnorth.com</span></div>
 </div></footer>
 <div id="toast" role="status" style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;max-width:90vw;z-index:50;display:none"></div>
 
@@ -311,8 +306,8 @@ footer p{color:var(--mute);font-size:14px;max-width:34ch;margin-top:12px}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const kr=n=>Math.round(n).toLocaleString('sv-SE')+' kr';
-const num=n=>Math.round(n).toLocaleString('sv-SE');
+const kr=n=>Math.round(n).toLocaleString('en-US')+' SEK';
+const num=n=>Math.round(n).toLocaleString('en-US');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
 const PL={tiktok:'TikTok',youtube:'Shorts',instagram:'Reels'};
@@ -330,13 +325,13 @@ const LKEY='clippingnorth-local-v1';
 let L={};try{L=JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){L={}}
 let D={users:[],camps:[],subs:[],joined:{},wd:[],session:null,drafts:L.drafts||{},pmode:L.pmode||{}};
 const save=()=>{try{localStorage.setItem(LKEY,JSON.stringify({drafts:D.drafts,pmode:D.pmode}));return true}catch(e){return false}};
-const fromCamp=r=>({...r,desc:r.descr,left:+r.left_amt,budget:+r.budget,rate:+r.rate,cap:+r.cap,adminNote:r.admin_note,n:r.subs_count,plats:r.plats||[],src:r.src||[],app:r.app||{}});
+const GP={'PC och Steam':'PC & Steam',Konsol:'Console',Mobil:'Mobile',Annat:'Other'},fromCamp=r=>({...r,gplat:GP[r.gplat]||r.gplat,desc:r.descr,left:+r.left_amt,budget:+r.budget,rate:+r.rate,cap:+r.cap,adminNote:r.admin_note,n:r.subs_count,plats:r.plats||[],src:r.src||[],app:r.app||{}});
 const fromSub=r=>({id:r.id,camp:r.camp,user:r.user_id,url:r.url,plat:r.plat,views:+r.views,status:r.status,earn:+r.earn,gross:+r.gross,reason:r.reason||'',t:r.t});
-const fail=(e,msg)=>{console.error(e);toast(msg||('Något gick fel: '+((e&&e.message)||e)));return false};
+const fail=(e,msg)=>{console.error(e);toast(msg||('Something went wrong: '+((e&&e.message)||e)));return false};
 async function load(){
  const {data:{session}}=await sb.auth.getSession();const me_=session&&session.user;
  const [p,c,su]=await Promise.all([sb.from('profiles').select('*'),sb.from('campaigns').select('*').order('created',{ascending:false}),me_?sb.from('submissions').select('*').order('t',{ascending:false}):Promise.resolve({data:[]})]);
- if(p.error||c.error)return fail(p.error||c.error,'Kunde inte ladda data. Ladda om sidan.');
+ if(p.error||c.error)return fail(p.error||c.error,'Could not load data. Reload the page.');
  D.users=(p.data||[]).map(u=>({...u,balance:0}));D.camps=(c.data||[]).map(fromCamp);D.subs=(su.data||[]).map(fromSub);
  D.session=me_?me_.id:null;D.joined={};D.wd=[];
  if(me_){const [j,w,wd]=await Promise.all([sb.from('joins').select('camp').eq('user_id',me_.id),sb.from('wallets').select('*').eq('user_id',me_.id).maybeSingle(),sb.from('withdrawals').select('*').eq('user_id',me_.id).order('t',{ascending:false})]);
@@ -346,98 +341,98 @@ async function load(){
 async function act(promise,okMsg,errMsg){const r=await promise;if(r&&r.error)return fail(r.error,errMsg);await load();if(okMsg)toast(okMsg);return true}
 async function fn(name,body){const {data:{session}}=await sb.auth.getSession();
  const r=await fetch(window.CN_CONFIG.SUPABASE_URL+'/functions/v1/'+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:window.CN_CONFIG.SUPABASE_ANON_KEY,Authorization:'Bearer '+(session?session.access_token:window.CN_CONFIG.SUPABASE_ANON_KEY)},body:JSON.stringify(body||{})});
- let j={};try{j=await r.json()}catch(e){}if(!r.ok&&!j.error)j.error='Servern svarade inte ('+r.status+').';return j}
+ let j={};try{j=await r.json()}catch(e){}if(!r.ok&&!j.error)j.error='The server did not respond ('+r.status+').';return j}
 const me=()=>D.users.find(u=>u.id===D.session)||null;
 const user=id=>D.users.find(u=>u.id===id);
 const camp=id=>D.camps.find(c=>c.id===id);
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3800)}
 const avatar=(u,s=44)=>`<span class="av" style="width:${s}px;height:${s}px;background:${esc(u.color)};font-size:${s*.42}px">${esc((u.name||'?')[0].toUpperCase())}</span>`;
-const stTag={approved:'<span class="tag ok">Godkänt</span>',pending:'<span class="tag w">Granskas</span>',rejected:'<span class="tag bad">Avslaget</span>'};
-const cstat={review:'<span class="tag w">Ansökan granskas</span>',pay:'<span class="tag w">Väntar på betalning</span>',denied:'<span class="tag bad">Nekad</span>',open:'<span class="tag ok">Öppen</span>',paused:'<span class="tag w">Pausad</span>',closed:'<span class="tag n">Avslutad</span>'};
+const stTag={approved:'<span class="tag ok">Approved</span>',pending:'<span class="tag w">In review</span>',rejected:'<span class="tag bad">Rejected</span>'};
+const cstat={review:'<span class="tag w">Application in review</span>',pay:'<span class="tag w">Awaiting payment</span>',denied:'<span class="tag bad">Declined</span>',open:'<span class="tag ok">Open</span>',paused:'<span class="tag w">Paused</span>',closed:'<span class="tag n">Ended</span>'};
 
 /* ---------- kampanjbanner ---------- */
 let artN=0;
-const PCOL={Roblox:'#e2231a',Fortnite:'#7b2ff7','PC och Steam':'#1b2838',Konsol:'#0070d1',Mobil:'#0f8a5f',Minecraft:'#3c8527',Annat:'#5c5a68'};
+const PCOL={Roblox:'#e2231a',Fortnite:'#7b2ff7','PC & Steam':'#1b2838',Console:'#0070d1',Mobile:'#0f8a5f',Minecraft:'#3c8527',Other:'#5c5a68'};
 const pcol=p=>PCOL[p]||'#5c5a68';
 const ptag=c=>c.gplat?`<span class="ptag" style="background:${pcol(c.gplat)}">${esc(c.gplat)}</span>`:'';
 function art(c,big){const cid='cv'+(artN++);const o=user(c.owner)||{name:'?',color:'#6d3cff'},W=big?1120:640,N=(c.type==='company'&&c.game?c.game:o.name).toUpperCase(),fs=big?Math.min(110,620/N.length):Math.min(72,380/N.length),x=big?70:36,col=o.color;
  return `<svg viewBox="0 0 ${W} 360" preserveAspectRatio="${big?'xMinYMid':'xMidYMid'} slice" aria-hidden="true"><rect width="100%" height="100%" fill="#fff"/>
  <path d="M${W*.56} 0H${W}V360H${W*.47}Z" fill="${esc(col)}" opacity=".12"/><path d="M${W*.74} 0h${W*.13}L${W*.62} 360h-${W*.13}Z" fill="${esc(col)}"/>
  ${c.cover?`<clipPath id="${cid}"><path d="M${W*.6} 0H${W}V360H${W*.5}Z"/></clipPath><image href="${esc(c.cover)}" x="${W*.5}" y="0" width="${W*.5}" height="360" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})"/><path d="M${W*.6} 0h14L${W*.5+14} 360h-14Z" fill="${esc(col)}"/>`:`<g transform="translate(${W*.66} 50)"><circle cx="100" cy="96" r="66" fill="#16141d"/><path d="M-10 330c0-115 50-170 110-170s110 55 110 170z" fill="#16141d"/><circle cx="100" cy="100" r="52" fill="${esc(col)}" opacity=".4"/></g>`}
- <g font-family="Poppins,system-ui,sans-serif">${(()=>{const L=(c.gplat||'Spel').toUpperCase(),bw=34+L.length*(big?15:13),y0=big?42:22,h=big?42:36,st=c.status==='open'?'':c.status==='paused'?'PAUSAD':'AVSLUTAD';
+ <g font-family="Poppins,system-ui,sans-serif">${(()=>{const L=(c.gplat||'Game').toUpperCase(),bw=34+L.length*(big?15:13),y0=big?42:22,h=big?42:36,st=c.status==='open'?'':c.status==='paused'?'PAUSED':'ENDED';
   return `<rect x="${x}" y="${y0}" rx="${h/2}" width="${bw}" height="${h}" fill="${pcol(c.gplat)}"/><text x="${x+17}" y="${y0+h*.68}" font-size="${big?22:19}" font-weight="900" letter-spacing=".5" fill="#fff">${esc(L)}</text>${st?`<text x="${x+bw+12}" y="${y0+h*.68}" font-size="15" font-weight="700" fill="#5c5a68">${st}</text>`:''}`})()}
  <text x="${x}" y="${big?200:150}" font-size="${fs}" font-weight="900" letter-spacing="-3" fill="#121118">${esc(N)}</text>
- <text x="${x}" y="${big?292:228}" font-size="${big?80:56}" font-weight="900" letter-spacing="-3" fill="${esc(col)}">${esc(num(c.budget))} kr</text>
+ <text x="${x}" y="${big?292:228}" font-size="${big?80:56}" font-weight="900" letter-spacing="-3" fill="${esc(col)}">${esc(num(c.budget))} SEK</text>
  <svg x="${x}" y="${big?310:290}" width="34" height="31" color="#121118"><use href="#logo"/></svg><text x="${x+44}" y="${big?330:311}" font-size="13" font-weight="600" fill="#5c5a68">Via ClippingNorth</text></g></svg>`}
-const ccard=c=>{const o=user(c.owner);const n=c.n||0;return `<a class="cc" href="#k-${esc(c.id)}"><div class="art">${art(c)}</div><div class="meta"><div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">${ptag(c)}<span class="gname">${esc(c.game||'')}</span></div><b>${esc(c.title)}</b><span>${esc(o?o.name:'')} · ${c.rate} kr per 1 000 · ${n} inlämningar</span><div class="m"><i style="width:${Math.max(0,c.left/c.budget*100)}%"></i></div><span>${kr(c.left)} kvar av ${kr(c.budget)}</span></div></a>`};
+const ccard=c=>{const o=user(c.owner);const n=c.n||0;return `<a class="cc" href="#k-${esc(c.id)}"><div class="art">${art(c)}</div><div class="meta"><div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">${ptag(c)}<span class="gname">${esc(c.game||'')}</span></div><b>${esc(c.title)}</b><span>${esc(o?o.name:'')} · ${c.rate} SEK per 1,000 · ${n} submissions</span><div class="m"><i style="width:${Math.max(0,c.left/c.budget*100)}%"></i></div><span>${kr(c.left)} left of ${kr(c.budget)}</span></div></a>`};
 
 /* ---------- header ---------- */
 function header(v){const u=me();
- const links=[['kreatorer','För kreatörer och företag'],['kampanjer','Kampanjer']];
- if(u)links.push(['panel','Panel']);
- $('#nav').innerHTML=links.map(([h,t])=>`<a href="#${h}" ${v===h?'aria-current="page"':''}>${t}</a>`).join('')+(u?`<a class="mob" href="#profil">Min profil</a><a class="mob" href="#" data-out>Logga ut</a>`:`<a class="mob" href="#logga-in">Logga in</a><a class="mob" href="#skapa-konto">Skapa konto</a>`);
- $('#right').innerHTML=(u?`<a class="me hide-m" href="#profil" title="Min profil">${avatar(u,36)}<span>${esc(u.name)}</span></a><a class="tl hide-m" href="#" data-out>Logga ut</a>`:`<a class="tl hide-m" href="#logga-in">Logga in</a><a class="btn p s" href="#skapa-konto">Skapa konto</a>`)+`<button class="burger" id="burger" aria-label="Meny" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
+ const links=[['creators','For creators and studios'],['campaigns','Campaigns']];
+ if(u)links.push(['panel','Dashboard']);
+ $('#nav').innerHTML=links.map(([h,t])=>`<a href="#${h}" ${v===h?'aria-current="page"':''}>${t}</a>`).join('')+(u?`<a class="mob" href="#profile">My profile</a><a class="mob" href="#" data-out>Log out</a>`:`<a class="mob" href="#login">Log in</a><a class="mob" href="#signup">Sign up</a>`);
+ $('#right').innerHTML=(u?`<a class="me hide-m" href="#profile" title="My profile">${avatar(u,36)}<span>${esc(u.name)}</span></a><a class="tl hide-m" href="#" data-out>Log out</a>`:`<a class="tl hide-m" href="#login">Log in</a><a class="btn p s" href="#signup">Sign up</a>`)+`<button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
  $('#burger').onclick=()=>{const o=$('#nav').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
- $$('[data-out]').forEach(a=>a.onclick=async e=>{e.preventDefault();await sb.auth.signOut();await load();toast('Du är utloggad.');location.hash='';route()});
+ $$('[data-out]').forEach(a=>a.onclick=async e=>{e.preventDefault();await sb.auth.signOut();await load();toast('You are logged out.');location.hash='';route()});
 }
 
 /* ---------- vyer ---------- */
 const V={};
 V.kampanjer=()=>{
- let cat='Alla',q='',sort='rate';
- const draw=()=>{let L=D.camps.filter(c=>['open','paused'].includes(c.status)&&(cat==='Alla'||c.gplat===cat)&&(!q||(c.title+' '+(c.game||'')+' '+(c.cat||'')+' '+(user(c.owner)||{}).name).toLowerCase().includes(q)));
+ let cat='All',q='',sort='rate';
+ const draw=()=>{let L=D.camps.filter(c=>['open','paused'].includes(c.status)&&(cat==='All'||c.gplat===cat)&&(!q||(c.title+' '+(c.game||'')+' '+(c.cat||'')+' '+(user(c.owner)||{}).name).toLowerCase().includes(q)));
   L.sort(sort==='rate'?(a,b)=>b.rate-a.rate:sort==='left'?(a,b)=>b.left-a.left:(a,b)=>b.created.localeCompare(a.created));
-  $('#cg').innerHTML=L.length?L.map(ccard).join(''):'<div class="empty" style="grid-column:1/-1">Inga kampanjer matchar. Prova en annan plattform eller sökning.</div>'};
- $('#app').innerHTML=`<h1>Kampanjer</h1><p class="lead">Hitta din nästa kampanj och få betalt för att posta.</p>
- <div class="flt" id="flt">${['Alla','Roblox','Fortnite','PC och Steam','Konsol','Mobil','Minecraft'].map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('')}<input id="q" type="search" placeholder="Sök spel, kampanj eller kreatör" aria-label="Sök"><select id="so" aria-label="Sortera"><option value="rate">Betalning, högst först</option><option value="left">Mest budget kvar</option><option value="new">Nyast</option></select></div>
+  $('#cg').innerHTML=L.length?L.map(ccard).join(''):'<div class="empty" style="grid-column:1/-1">No campaigns match. Try another platform or search.</div>'};
+ $('#app').innerHTML=`<h1>Campaigns</h1><p class="lead">Find your next campaign and get paid to post.</p>
+ <div class="flt" id="flt">${['All','Roblox','Fortnite','PC & Steam','Console','Mobile','Minecraft'].map(c=>`<button type="button" aria-pressed="${c===cat}">${c}</button>`).join('')}<input id="q" type="search" placeholder="Search games, campaigns or creators" aria-label="Search"><select id="so" aria-label="Sort"><option value="rate">Highest pay first</option><option value="left">Most budget left</option><option value="new">Newest</option></select></div>
  <div class="cgrid" id="cg"></div>`;
  $('#flt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;$$('#flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
  $('#q').oninput=e=>{q=e.target.value.toLowerCase();draw()};$('#so').onchange=e=>{sort=e.target.value;draw()};draw()};
 
-V.kampanj=id=>{const c0=camp(id),u0=me();const c=c0&&(['open','paused','closed'].includes(c0.status)||(u0&&(u0.id===c0.owner||u0.role==='admin')))?c0:null;if(!c){$('#app').innerHTML='<div class="empty">Kampanjen finns inte. <a class="btn p" href="#kampanjer">Till kampanjer</a></div>';return}
+V.kampanj=id=>{const c0=camp(id),u0=me();const c=c0&&(['open','paused','closed'].includes(c0.status)||(u0&&(u0.id===c0.owner||u0.role==='admin')))?c0:null;if(!c){$('#app').innerHTML='<div class="empty">This campaign doesn’t exist. <a class="btn p" href="#campaigns">Browse campaigns</a></div>';return}
  const o=user(c.owner),u=me(),mine=u?D.subs.filter(s=>s.camp===c.id&&s.user===u.id):[],joined=u&&(D.joined[u.id]||[]).includes(c.id);
  const n=D.subs.filter(s=>s.camp===c.id),appr=n.filter(s=>s.status==='approved');
  let side='';
- if(!u)side=`<p style="font-weight:600">Logga in som klippare för att gå med och lämna in klipp.</p><a class="btn p" href="#logga-in" style="width:100%;margin-top:12px">Logga in</a><a class="btn g" href="#skapa-konto" style="width:100%;margin-top:8px">Skapa konto</a>`;
- else if(u.id===c.owner)side=`<p style="font-weight:600">Det här är din kampanj.</p><a class="btn p" href="#panel" style="width:100%;margin-top:12px">Granska inlämningar</a>`;
- else if(c.status!=='open')side=`<p style="font-weight:600">Kampanjen tar inte emot klipp just nu.</p>`;
- else if(!joined)side=`<p style="font-weight:600">Gå med för att kunna lämna in klipp.</p><button class="btn p" type="button" id="jn" style="width:100%;margin-top:12px">Gå med i kampanjen</button>`;
- else side=`<p style="font-weight:600">Posta ditt klipp på ett kopplat konto och lämna sedan in länken.</p><div style="display:flex;gap:6px;margin-top:10px">${c.plats.map(p=>`<span class="tag ${(u.links||{})[p]?'ok':'n'}">${PL[p]}${(u.links||{})[p]?' ✓':''}</span>`).join('')}</div><button class="btn p" type="button" id="op" style="width:100%;margin-top:14px">Lämna in klipp</button>`;
- $('#app').innerHTML=`<a href="#kampanjer" class="note" style="font-weight:700;text-decoration:none">← Alla kampanjer</a>
+ if(!u)side=`<p style="font-weight:600">Log in as a clipper to join and submit clips.</p><a class="btn p" href="#login" style="width:100%;margin-top:12px">Log in</a><a class="btn g" href="#signup" style="width:100%;margin-top:8px">Sign up</a>`;
+ else if(u.id===c.owner)side=`<p style="font-weight:600">This is your campaign.</p><a class="btn p" href="#panel" style="width:100%;margin-top:12px">View submissions</a>`;
+ else if(c.status!=='open')side=`<p style="font-weight:600">This campaign isn’t accepting clips right now.</p>`;
+ else if(!joined)side=`<p style="font-weight:600">Join to start submitting clips.</p><button class="btn p" type="button" id="jn" style="width:100%;margin-top:12px">Join campaign</button>`;
+ else side=`<p style="font-weight:600">Post your clip on a connected account, then submit the link.</p><div style="display:flex;gap:6px;margin-top:10px">${c.plats.map(p=>`<span class="tag ${(u.links||{})[p]?'ok':'n'}">${PL[p]}${(u.links||{})[p]?' ✓':''}</span>`).join('')}</div><button class="btn p" type="button" id="op" style="width:100%;margin-top:14px">Submit clip</button>`;
+ $('#app').innerHTML=`<a href="#campaigns" class="note" style="font-weight:700;text-decoration:none">← All campaigns</a>
  <div class="hero-art" style="margin-top:12px">${art(c,true)}</div>
  <div class="split"><div>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${ptag(c)}${cstat[c.status]}<span class="tag n">${esc(c.game||c.cat)}</span><span class="tag n">${c.type==='company'?'Spelföretag':'Spelkreatör'}</span></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${ptag(c)}${cstat[c.status]}<span class="tag n">${esc(c.game||c.cat)}</span><span class="tag n">${c.type==='company'?'Game studio':'Game creator'}</span></div>
   <h1 style="margin:12px 0 10px">${esc(c.title)}</h1>
-  <a class="who" href="#p-${esc(o.id)}">${avatar(o)}<div><b>${esc(o.name)}</b><span>@${esc(o.handle)} · Se profil</span></div></a>
-  ${c.about||c.cover||c.glink||c.gcode?`<div class="game card"><div class="gimg">${c.cover?`<img src="${esc(c.cover)}" alt="${esc(c.game)}">`:''}</div><div><span class="tag n">${esc(c.gplat||'Spel')}</span><h3 style="font-size:22px;margin:8px 0 4px">${esc(c.game)}</h3><p style="color:var(--mute)">${esc(c.about||'')}</p>${c.glink?`<a class="btn g s" style="margin-top:10px" href="${esc(c.glink)}">Öppna spelet${c.gplat==='Roblox'?' på Roblox':''}</a>`:''}${c.gcode?`<p style="margin-top:10px;font-weight:800">${c.gplat==='Fortnite'?'Ökod':'Adress'}: ${esc(c.gcode)}</p>`:''}</div></div>`:''}
-  <h3 style="font-size:20px;margin:26px 0 8px">Vad klippen ska visa</h3><p style="color:var(--mute);white-space:pre-wrap">${esc(c.desc)}</p>
+  <a class="who" href="#p-${esc(o.id)}">${avatar(o)}<div><b>${esc(o.name)}</b><span>@${esc(o.handle)} · View profile</span></div></a>
+  ${c.about||c.cover||c.glink||c.gcode?`<div class="game card"><div class="gimg">${c.cover?`<img src="${esc(c.cover)}" alt="${esc(c.game)}">`:''}</div><div><span class="tag n">${esc(c.gplat||'Game')}</span><h3 style="font-size:22px;margin:8px 0 4px">${esc(c.game)}</h3><p style="color:var(--mute)">${esc(c.about||'')}</p>${c.glink?`<a class="btn g s" style="margin-top:10px" href="${esc(c.glink)}">Open game${c.gplat==='Roblox'?' on Roblox':''}</a>`:''}${c.gcode?`<p style="margin-top:10px;font-weight:800">${c.gplat==='Fortnite'?'Island code':'Address'}: ${esc(c.gcode)}</p>`:''}</div></div>`:''}
+  <h3 style="font-size:20px;margin:26px 0 8px">What clips should show</h3><p style="color:var(--mute);white-space:pre-wrap">${esc(c.desc)}</p>
   ${c.src&&c.src.length?`<h3 style="font-size:20px;margin:22px 0 8px">Material</h3><div class="chips">${c.src.map(x=>`<span class="tag n" style="font-size:13px">${esc(x)}</span>`).join('')}</div>`:''}
-  ${c.tagline?`<h3 style="font-size:20px;margin:22px 0 8px">Text i klippet</h3><p style="font-weight:700">"${esc(c.tagline)}"</p>`:''}
-  <h3 style="font-size:20px;margin:26px 0 8px">Regler</h3><ul style="color:var(--mute);margin:0;padding-left:18px"><li>Eget klipp med text, kommentar eller redigering.</li><li>Posta på ditt eget konto. Inga köpta visningar.</li><li>Inget spelinnehåll eller bonuskoder.</li></ul>
-  ${mine.length?`<h3 style="font-size:20px;margin:26px 0 8px">Dina inlämningar</h3><div class="card list">${mine.map(s=>`<div class="li"><span class="tag n">${PL[s.plat]}</span><div><div class="t">${esc(s.url)}</div><div class="s">${s.t}${s.status==='approved'?` · ${num(s.views)} visningar · ${kr(s.earn)}`:''}${s.reason?` · ${esc(s.reason)}`:''}</div></div>${stTag[s.status]}</div>`).join('')}</div>`:''}
+  ${c.tagline?`<h3 style="font-size:20px;margin:22px 0 8px">On-screen text</h3><p style="font-weight:700">"${esc(c.tagline)}"</p>`:''}
+  <h3 style="font-size:20px;margin:26px 0 8px">Rules</h3><ul style="color:var(--mute);margin:0;padding-left:18px"><li>Your own clip with text, commentary or editing.</li><li>Post on your own account. No bought views.</li><li>No gambling content or bonus codes.</li></ul>
+  ${mine.length?`<h3 style="font-size:20px;margin:26px 0 8px">Your submissions</h3><div class="card list">${mine.map(s=>`<div class="li"><span class="tag n">${PL[s.plat]}</span><div><div class="t">${esc(s.url)}</div><div class="s">${s.t}${s.status==='approved'?` · ${num(s.views)} views · ${kr(s.earn)}`:''}${s.reason?` · ${esc(s.reason)}`:''}</div></div>${stTag[s.status]}</div>`).join('')}</div>`:''}
  </div><div style="display:grid;gap:16px;position:sticky;top:96px">
-  <div class="card"><div class="kv" style="border:0"><span>Betalning</span><b>${c.rate} kr / 1 000</b></div><div class="kv"><span>Tak per klipp</span><b>${kr(c.cap)}</b></div><div class="kv"><span>Plattformar</span><b>${c.plats.map(p=>PL[p]).join(', ')}</b></div><div class="kv"><span>Inlämningar</span><b>${c.n||0}</b></div>
-   <div style="margin-top:8px"><div class="m"><i style="width:${Math.max(0,c.left/c.budget*100)}%"></i></div><p class="note" style="margin-top:6px">${kr(c.left)} kvar av ${kr(c.budget)}</p></div></div>
+  <div class="card"><div class="kv" style="border:0"><span>Pay</span><b>${c.rate} SEK / 1,000</b></div><div class="kv"><span>Cap per clip</span><b>${kr(c.cap)}</b></div><div class="kv"><span>Platforms</span><b>${c.plats.map(p=>PL[p]).join(', ')}</b></div><div class="kv"><span>Submissions</span><b>${c.n||0}</b></div>
+   <div style="margin-top:8px"><div class="m"><i style="width:${Math.max(0,c.left/c.budget*100)}%"></i></div><p class="note" style="margin-top:6px">${kr(c.left)} left of ${kr(c.budget)}</p></div></div>
   <div class="card">${side}</div></div></div>`;
- const jb=$('#jn');if(jb)jb.onclick=async()=>{jb.disabled=true;if(await act(sb.from('joins').insert({user_id:u.id,camp:c.id}),'Du är med i kampanjen. Lämna in ditt första klipp!'))V.kampanj(id);else jb.disabled=false};
+ const jb=$('#jn');if(jb)jb.onclick=async()=>{jb.disabled=true;if(await act(sb.from('joins').insert({user_id:u.id,camp:c.id}),'You joined the campaign. Submit your first clip!'))V.kampanj(id);else jb.disabled=false};
  const op=$('#op');if(op)op.onclick=()=>submitDlg(c,u,()=>V.kampanj(id))};
 
-/* ---------- koppla konton och lämna in ---------- */
+/* ---------- connect accounts and submit ---------- */
 const PFULL={tiktok:'TikTok',youtube:'YouTube',instagram:'Instagram'};
 const PICON={tiktok:'TT',youtube:'YT',instagram:'IG'};
 const dlg=()=>$('#dlg');
 function connectDlg(p,u,after){u=me()||u;
- dlg().innerHTML=`<div class="dl"><h2>Koppla ${PFULL[p]}</h2><p class="dm">Skriv ditt användarnamn på ${PFULL[p]}. Vi kontrollerar att varje klipp du lämnar in kommer från just det kontot.</p>
- <form class="form" id="cfm" novalidate><label for="ch">Ditt användarnamn på ${PFULL[p]}</label><input id="ch" placeholder="@dittnamn" autocomplete="off">
- <button class="btn p" type="submit">Koppla ${PFULL[p]}</button><p class="err" id="cer" role="status"></p></form>
- <button class="btn g s" type="button" id="cx" style="margin-top:12px">Avbryt</button></div>`;
+ dlg().innerHTML=`<div class="dl"><h2>Connect ${PFULL[p]}</h2><p class="dm">Enter your ${PFULL[p]} username. We check that every clip you submit comes from that account.</p>
+ <form class="form" id="cfm" novalidate><label for="ch">Your ${PFULL[p]} username</label><input id="ch" placeholder="@yourname" autocomplete="off">
+ <button class="btn p" type="submit">Connect ${PFULL[p]}</button><p class="err" id="cer" role="status"></p></form>
+ <button class="btn g s" type="button" id="cx" style="margin-top:12px">Cancel</button></div>`;
  if(!dlg().open)dlg().showModal();
  $('#cx').onclick=()=>after?after():dlg().close();
  $('#cfm').onsubmit=e=>{e.preventDefault();const h=$('#ch').value.trim().replace(/^@/,'').toLowerCase();
-  if(!/^[a-z0-9_.]{2,30}$/.test(h))return void($('#cer').textContent='Skriv ditt användarnamn, bara a–z, 0–9, punkt och understreck.');
+  if(!/^[a-z0-9_.]{2,30}$/.test(h))return void($('#cer').textContent='Enter your username using only a–z, 0–9, dots and underscores.');
   const taken=D.users.find(x=>x.id!==u.id&&x.links&&x.links[p]&&x.links[p].handle===h);
-  if(taken)return void($('#cer').textContent='Det kontot är redan kopplat till en annan användare.');
-  const nl={...(u.links||{}),[p]:{handle:h,at:today()}};act(sb.from('profiles').update({links:nl}).eq('id',u.id),`${PFULL[p]} är kopplat som @${h}.`).then(ok=>{if(!ok)return;u=me();after?after():dlg().close()})}}
+  if(taken)return void($('#cer').textContent='That account is already connected to another user.');
+  const nl={...(u.links||{}),[p]:{handle:h,at:today()}};act(sb.from('profiles').update({links:nl}).eq('id',u.id),`${PFULL[p]} connected as @${h}.`).then(ok=>{if(!ok)return;u=me();after?after():dlg().close()})}}
 
 function submitDlg(c,u,done){
  let url='',agree=false;
@@ -449,122 +444,122 @@ function submitDlg(c,u,done){
   const fresh=valid&&!D.subs.some(s=>s.url===url);
   const can=fromLinked&&fresh&&agree;
   const ck=(ok,txt)=>`<div class="ckr ${ok?'on':''}"><span>${txt}</span><i aria-hidden="true">${ok?'✓':''}</i></div>`;
-  dlg().innerHTML=`<div class="dl"><h2>${linked.length?'Lämna in ditt klipp':'Koppla ett konto först'}</h2>
+  dlg().innerHTML=`<div class="dl"><h2>${linked.length?'Submit your clip':'Connect an account first'}</h2>
   <div class="icons">${c.plats.map(x=>`<span>${PICON[x]}</span>`).join('')}</div>
-  <p class="dm">${linked.length?'Posta klippet på ett av dina kopplade konton och kom tillbaka hit. Du har 30 minuter på dig att lämna in det efter att du postat.':'Den här kampanjen räknar bara klipp från konton du har kopplat. Logga in med minst en av plattformarna nedan.'}</p>
-  <div class="accs">${c.plats.map(x=>L[x]?`<div class="acc on"><span><b>${PFULL[x]}</b> @${esc(L[x].handle)}</span><span class="tag ok">Kopplat</span></div>`:`<button type="button" class="acc" data-cn="${x}"><span><b>${PFULL[x]}</b> Inte kopplat</span><span class="tag n">Koppla</span></button>`).join('')}</div>
-  ${linked.length?`<input id="sl" class="paste-in" type="url" placeholder="Klistra in länken till ditt klipp" value="${esc(url)}" aria-label="Länk till klipp">
-  ${ck(okPlat,'Plattform som ingår i kampanjen')}${ck(fromLinked,'Postat från ett av dina <b>kopplade konton</b>')}${ck(fresh&&valid,'<b>Inte redan</b> inlämnat till en kampanj')}
-  <label class="ckr agree"><input type="checkbox" id="ag" ${agree?'checked':''}><span>Jag har läst kraven och godkänner att klipp som inte följer dem kan avslås.</span></label>
-  <button class="btn p" type="button" id="sb" ${can?'':'disabled'} style="width:100%">Lämna in klipp</button>`:''}
-  <button class="btn g s" type="button" id="sx" style="margin-top:10px">Stäng</button></div>`;
+  <p class="dm">${linked.length?'Post the clip on one of your connected accounts and come back here. You have 30 minutes to submit it after posting.':'This campaign only counts clips from accounts you have connected. Connect at least one of the platforms below.'}</p>
+  <div class="accs">${c.plats.map(x=>L[x]?`<div class="acc on"><span><b>${PFULL[x]}</b> @${esc(L[x].handle)}</span><span class="tag ok">Connected</span></div>`:`<button type="button" class="acc" data-cn="${x}"><span><b>${PFULL[x]}</b> Not connected</span><span class="tag n">Connect</span></button>`).join('')}</div>
+  ${linked.length?`<input id="sl" class="paste-in" type="url" placeholder="Paste the link to your clip" value="${esc(url)}" aria-label="Clip link">
+  ${ck(okPlat,'Platform included in this campaign')}${ck(fromLinked,'Posted from one of your <b>connected accounts</b>')}${ck(fresh&&valid,'<b>Not already</b> submitted to a campaign')}
+  <label class="ckr agree"><input type="checkbox" id="ag" ${agree?'checked':''}><span>I’ve read the requirements and accept that clips that don’t follow them can be rejected.</span></label>
+  <button class="btn p" type="button" id="sb" ${can?'':'disabled'} style="width:100%">Submit clip</button>`:''}
+  <button class="btn g s" type="button" id="sx" style="margin-top:10px">Close</button></div>`;
   if(!dlg().open)dlg().showModal();
   $$('[data-cn]').forEach(b=>b.onclick=()=>connectDlg(b.dataset.cn,u,draw));
   $('#sx').onclick=()=>dlg().close();
   const si=$('#sl');if(si){si.oninput=e=>{url=e.target.value.trim();const pos=e.target.selectionStart;draw();const n=$('#sl');n.focus();n.setSelectionRange(pos,pos)}}
   const ag=$('#ag');if(ag)ag.onchange=e=>{agree=e.target.checked;draw()};
-  const sbt=$('#sb');if(sbt)sbt.onclick=async()=>{if(!can)return;sbt.disabled=true;const r=await sb.from('submissions').insert({camp:c.id,user_id:u.id,url,plat:p});if(r.error){sbt.disabled=false;return fail(r.error,/duplicate|unique/i.test(r.error.message)?'Det klippet är redan inlämnat.':'Kunde inte lämna in: '+r.error.message)}await load();dlg().close();toast('Klippet är inlämnat och väntar på granskning.');done&&done()}};
+  const sbt=$('#sb');if(sbt)sbt.onclick=async()=>{if(!can)return;sbt.disabled=true;const r=await sb.from('submissions').insert({camp:c.id,user_id:u.id,url,plat:p});if(r.error){sbt.disabled=false;return fail(r.error,/duplicate|unique/i.test(r.error.message)?'That clip has already been submitted.':'Could not submit: '+r.error.message)}await load();dlg().close();toast('Clip submitted and waiting for review.');done&&done()}};
  draw()}
 
-V.panel=()=>{const u=me();if(!u){location.hash='logga-in';return}
+V.panel=()=>{const u=me();if(!u){location.hash='login';return}
  if(u.role==='admin')return panelAdmin(u);
  D.pmode=D.pmode||{};const mode=D.pmode[u.id]||(D.camps.some(c=>c.owner===u.id)?'creator':'clipper');
  if(mode==='creator')return panelCreator(u);panelClipper(u)};
-const modeBar=u=>{if(u.role==='admin')return'';const m=(D.pmode||{})[u.id]||(D.camps.some(c=>c.owner===u.id)?'creator':'clipper');return `<div class="seg big" role="group" aria-label="Visa panel för"><button type="button" data-mode="clipper" aria-pressed="${m==='clipper'}">Klippning</button><button type="button" data-mode="creator" aria-pressed="${m==='creator'}">Mina kampanjer</button></div>`};
+const modeBar=u=>{if(u.role==='admin')return'';const m=(D.pmode||{})[u.id]||(D.camps.some(c=>c.owner===u.id)?'creator':'clipper');return `<div class="seg big" role="group" aria-label="Show dashboard for"><button type="button" data-mode="clipper" aria-pressed="${m==='clipper'}">Clipping</button><button type="button" data-mode="creator" aria-pressed="${m==='creator'}">My campaigns</button></div>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;const u=me();if(!u)return;(D.pmode=D.pmode||{})[u.id]=b.dataset.mode;save();V.panel()});
 
 function panelClipper(u){
  const S=D.subs.filter(s=>s.user===u.id),appr=S.filter(s=>s.status==='approved'),J=(D.joined[u.id]||[]).map(camp).filter(Boolean);
  const W=D.wd.filter(w=>w.user===u.id);let tab='subs';
- const body=()=>{if(tab==='subs')return S.length?`<div class="card list">${S.map(s=>{const c=camp(s.camp);return `<div class="li"><span class="tag n">${PL[s.plat]}</span><div><a class="t" style="color:var(--ink)" href="#k-${esc(s.camp)}">${esc(c?c.title:'Kampanj')}</a><div class="s">${esc(s.url)} · ${s.t}${s.status==='approved'?` · ${num(s.views)} visningar · ${kr(s.earn)}`:''}${s.reason?` · Skäl: ${esc(s.reason)}`:''}</div></div>${stTag[s.status]}</div>`}).join('')}</div>`:`<div class="empty">Du har inte lämnat in några klipp än.<br><a class="btn p" href="#kampanjer">Hitta en kampanj</a></div>`;
-  if(tab==='camps')return J.length?`<div class="cgrid">${J.map(ccard).join('')}</div>`:`<div class="empty">Du är inte med i någon kampanj än.<br><a class="btn p" href="#kampanjer">Hitta en kampanj</a></div>`;
-  return `<div class="card"><h3 style="font-size:22px">Ta ut pengar</h3><p style="color:var(--mute);margin:8px 0 16px">Minsta uttag är 100 kr. Första gången verifierar du dig hos vår betalpartner Stripe (id och bankkonto).${u.adult?'':' Du har angett att du är under 18, så uttaget kräver en målsman.'}</p><button class="btn p" type="button" id="wd" ${u.balance<100?'disabled':''}>Ta ut ${kr(u.balance)}</button>
-   <h4 style="margin:24px 0 8px">Tidigare uttag</h4>${W.length?`<div class="list">${W.map(w=>`<div class="li"><span class="tag ok">Skickat</span><div><div class="t">${kr(w.amount)}</div><div class="s">${w.t}</div></div></div>`).join('')}</div>`:'<p class="note">Inga uttag än.</p>'}</div>`};
- const draw=()=>{$('#app').innerHTML=modeBar(u)+`<div class="prof">${avatar(u,64)}<div><h1>Hej, ${esc(u.name)}!</h1><p class="note">Klipparpanel</p></div></div>
- <div class="kpis"><div class="card hl"><span>Saldo</span><b>${kr(u.balance)}</b></div><div class="card"><span>Totalt intjänat</span><b>${kr(appr.reduce((a,s)=>a+s.earn,0))}</b></div><div class="card"><span>Godkända visningar</span><b>${num(appr.reduce((a,s)=>a+s.views,0))}</b></div><div class="card"><span>Klipp inlämnade</span><b>${S.length}</b></div></div>
- <div class="ptabs" role="tablist">${[['subs','Mina klipp'],['camps','Mina kampanjer'],['pay','Utbetalning']].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${t}</button>`).join('')}</div><div id="pb">${body()}</div>`;
+ const body=()=>{if(tab==='subs')return S.length?`<div class="card list">${S.map(s=>{const c=camp(s.camp);return `<div class="li"><span class="tag n">${PL[s.plat]}</span><div><a class="t" style="color:var(--ink)" href="#k-${esc(s.camp)}">${esc(c?c.title:'Campaign')}</a><div class="s">${esc(s.url)} · ${s.t}${s.status==='approved'?` · ${num(s.views)} views · ${kr(s.earn)}`:''}${s.reason?` · Reason: ${esc(s.reason)}`:''}</div></div>${stTag[s.status]}</div>`}).join('')}</div>`:`<div class="empty">You haven’t submitted any clips yet.<br><a class="btn p" href="#campaigns">Find a campaign</a></div>`;
+  if(tab==='camps')return J.length?`<div class="cgrid">${J.map(ccard).join('')}</div>`:`<div class="empty">You haven’t joined a campaign yet.<br><a class="btn p" href="#campaigns">Find a campaign</a></div>`;
+  return `<div class="card"><h3 style="font-size:22px">Withdraw</h3><p style="color:var(--mute);margin:8px 0 16px">Minimum withdrawal is 100 SEK. The first time, you verify with our payment partner Stripe (ID and bank account).${u.adult?'':' You said you are under 18, so a parent or guardian must handle the withdrawal.'}</p><button class="btn p" type="button" id="wd" ${u.balance<100?'disabled':''}>Withdraw ${kr(u.balance)}</button>
+   <h4 style="margin:24px 0 8px">Past withdrawals</h4>${W.length?`<div class="list">${W.map(w=>`<div class="li"><span class="tag ok">Sent</span><div><div class="t">${kr(w.amount)}</div><div class="s">${w.t}</div></div></div>`).join('')}</div>`:'<p class="note">No withdrawals yet.</p>'}</div>`};
+ const draw=()=>{$('#app').innerHTML=modeBar(u)+`<div class="prof">${avatar(u,64)}<div><h1>Hi, ${esc(u.name)}!</h1><p class="note">Clipper dashboard</p></div></div>
+ <div class="kpis"><div class="card hl"><span>Balance</span><b>${kr(u.balance)}</b></div><div class="card"><span>Total earned</span><b>${kr(appr.reduce((a,s)=>a+s.earn,0))}</b></div><div class="card"><span>Approved views</span><b>${num(appr.reduce((a,s)=>a+s.views,0))}</b></div><div class="card"><span>Clips submitted</span><b>${S.length}</b></div></div>
+ <div class="ptabs" role="tablist">${[['subs','My clips'],['camps','My campaigns'],['pay','Payouts']].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${t}</button>`).join('')}</div><div id="pb">${body()}</div>`;
   $$('.ptabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
-  const w=$('#wd');if(w)w.onclick=async()=>{if(!u.adult){toast('Uttag kräver 18 år eller en målsman. Kontakta oss på hej@clippingnorth.com.');return}w.disabled=true;w.textContent='Skickar...';let r=await fn('withdraw');if(r.needOnboarding){toast('Verifiera dig hos Stripe först. Du skickas vidare...');const o=await fn('connect-onboard');if(o.url){location.href=o.url;return}r=o}if(r.error){w.disabled=false;w.textContent='Ta ut '+kr(u.balance);return void toast(r.error)}await load();toast(kr(r.amount)+' är på väg till ditt bankkonto.');V.panel()}};
+  const w=$('#wd');if(w)w.onclick=async()=>{if(!u.adult){toast('Withdrawals require you to be 18 or have a parent or guardian. Contact us at hej@clippingnorth.com.');return}w.disabled=true;w.textContent='Sending...';let r=await fn('withdraw');if(r.needOnboarding){toast('Verify with Stripe first. Redirecting...');const o=await fn('connect-onboard');if(o.url){location.href=o.url;return}r=o}if(r.error){w.disabled=false;w.textContent='Withdraw '+kr(u.balance);return void toast(r.error)}await load();toast(kr(r.amount)+' is on its way to your bank account.');V.panel()}};
  draw()}
 
 function panelCreator(u){
  const C=D.camps.filter(c=>c.owner===u.id);let tab='review';
  const subsFor=()=>D.subs.filter(s=>C.some(c=>c.id===s.camp));
  const body=()=>{const S=subsFor();
-  if(tab==='review'){const P=S.filter(s=>s.status==='pending');return P.length?`<div class="card list">${P.map(s=>{const cl=user(s.user)||{name:'?',color:'#999',handle:''};const c=camp(s.camp);return `<div class="li"><a href="#p-${esc(cl.id)}" title="${esc(cl.name)}">${avatar(cl,40)}</a><div><div class="t">${esc(cl.name)} · ${PL[s.plat]} · ${esc(c.title)}</div><div class="s">${esc(s.url)} · ${s.t}</div></div><span class="tag w">Granskas av ClippingNorth</span></div>`}).join('')}</div><p class="note" style="margin-top:10px">ClippingNorth granskar alla klipp åt dig. Hör av dig om ett godkänt klipp inte borde räknas.</p>`:`<div class="empty">Inga klipp väntar på granskning.</div>`}
-  if(tab==='camps')return C.length?`<div class="cgrid">${C.map(c=>`<div class="card" style="padding:0;overflow:hidden"><a href="#k-${esc(c.id)}" class="art" style="display:block">${art(c)}</a><div style="padding:16px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-weight:800">${esc(c.title)}</b>${cstat[c.status]}</div><div class="m" style="margin-top:10px"><i style="width:${c.left/c.budget*100}%"></i></div><p class="note" style="margin:6px 0 12px">${kr(c.budget-c.left)} använt av ${kr(c.budget)}</p><div class="acts" style="justify-content:flex-start">${c.status==='open'?`<button class="btn g s" data-p="${c.id}">Pausa</button>`:c.status==='paused'?`<button class="btn g s" data-o="${c.id}">Öppna igen</button>`:''}${c.status==='pay'?`<button class="btn p s" data-pay="${c.id}">Betala in budgeten</button>`:''}${c.status==='review'?'<span class="note">Vi går igenom din ansökan.</span>':''}${c.status==='denied'?`<span class="note">Skäl: ${esc(c.adminNote||'')}</span>`:''}${['open','paused'].includes(c.status)?`<button class="btn bad s" data-x="${c.id}">Avsluta</button>`:''}</div></div></div>`).join('')}</div>`:`<div class="empty">Du har inga kampanjer än.<br><a class="btn p" href="#ny-kampanj">Skapa din första kampanj</a></div>`;
-  return S.filter(s=>s.status!=='pending').length?`<div class="card list">${S.filter(s=>s.status!=='pending').map(s=>{const cl=user(s.user)||{name:'?'};return `<div class="li"><span class="tag n">${PL[s.plat]}</span><div><div class="t">${esc(cl.name)} · ${esc(camp(s.camp).title)}</div><div class="s">${s.status==='approved'?`${num(s.views)} visningar · ${kr(s.earn/0.9)} betalt`:`Skäl: ${esc(s.reason)}`}</div></div>${stTag[s.status]}</div>`}).join('')}</div>`:'<div class="empty">Inga granskade klipp än.</div>'};
+  if(tab==='review'){const P=S.filter(s=>s.status==='pending');return P.length?`<div class="card list">${P.map(s=>{const cl=user(s.user)||{name:'?',color:'#999',handle:''};const c=camp(s.camp);return `<div class="li"><a href="#p-${esc(cl.id)}" title="${esc(cl.name)}">${avatar(cl,40)}</a><div><div class="t">${esc(cl.name)} · ${PL[s.plat]} · ${esc(c.title)}</div><div class="s">${esc(s.url)} · ${s.t}</div></div><span class="tag w">Reviewed by ClippingNorth</span></div>`}).join('')}</div><p class="note" style="margin-top:10px">ClippingNorth reviews every clip for you. Let us know if an approved clip shouldn’t count.</p>`:`<div class="empty">No clips waiting for review.</div>`}
+  if(tab==='camps')return C.length?`<div class="cgrid">${C.map(c=>`<div class="card" style="padding:0;overflow:hidden"><a href="#k-${esc(c.id)}" class="art" style="display:block">${art(c)}</a><div style="padding:16px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-weight:800">${esc(c.title)}</b>${cstat[c.status]}</div><div class="m" style="margin-top:10px"><i style="width:${c.left/c.budget*100}%"></i></div><p class="note" style="margin:6px 0 12px">${kr(c.budget-c.left)} spent of ${kr(c.budget)}</p><div class="acts" style="justify-content:flex-start">${c.status==='open'?`<button class="btn g s" data-p="${c.id}">Pause</button>`:c.status==='paused'?`<button class="btn g s" data-o="${c.id}">Reopen</button>`:''}${c.status==='pay'?`<button class="btn p s" data-pay="${c.id}">Fund budget</button>`:''}${c.status==='review'?'<span class="note">We’re reviewing your application.</span>':''}${c.status==='denied'?`<span class="note">Reason: ${esc(c.adminNote||'')}</span>`:''}${['open','paused'].includes(c.status)?`<button class="btn bad s" data-x="${c.id}">End campaign</button>`:''}</div></div></div>`).join('')}</div>`:`<div class="empty">You don’t have any campaigns yet.<br><a class="btn p" href="#new-campaign">Create your first campaign</a></div>`;
+  return S.filter(s=>s.status!=='pending').length?`<div class="card list">${S.filter(s=>s.status!=='pending').map(s=>{const cl=user(s.user)||{name:'?'};return `<div class="li"><span class="tag n">${PL[s.plat]}</span><div><div class="t">${esc(cl.name)} · ${esc(camp(s.camp).title)}</div><div class="s">${s.status==='approved'?`${num(s.views)} views · ${kr(s.earn/0.9)} paid`:`Reason: ${esc(s.reason)}`}</div></div>${stTag[s.status]}</div>`}).join('')}</div>`:'<div class="empty">No reviewed clips yet.</div>'};
  const draw=()=>{const S=subsFor(),A=S.filter(s=>s.status==='approved');
-  $('#app').innerHTML=modeBar(u)+`<div class="prof">${avatar(u,64)}<div><h1>${esc(u.name)}s panel</h1><p class="note">Kreatörspanel</p></div><a class="btn p" href="#ny-kampanj" style="margin-left:auto">+ Ansök om kampanj</a></div>
-  <div class="kpis"><div class="card hl"><span>Väntar på granskning</span><b>${S.filter(s=>s.status==='pending').length}</b></div><div class="card"><span>Godkända visningar</span><b>${num(A.reduce((a,s)=>a+s.views,0))}</b></div><div class="card"><span>Använd budget</span><b>${kr(C.reduce((a,c)=>a+c.budget-c.left,0))}</b></div><div class="card"><span>Kampanjer</span><b>${C.length}</b></div></div>
-  <div class="ptabs" role="tablist">${[['review','Att granska'],['camps','Mina kampanjer'],['done','Granskade']].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${t}</button>`).join('')}</div><div id="pb">${body()}</div>`;
+  $('#app').innerHTML=modeBar(u)+`<div class="prof">${avatar(u,64)}<div><h1>${esc(u.name)}'s dashboard</h1><p class="note">Creator dashboard</p></div><a class="btn p" href="#new-campaign" style="margin-left:auto">+ Apply for a campaign</a></div>
+  <div class="kpis"><div class="card hl"><span>Awaiting review</span><b>${S.filter(s=>s.status==='pending').length}</b></div><div class="card"><span>Approved views</span><b>${num(A.reduce((a,s)=>a+s.views,0))}</b></div><div class="card"><span>Budget spent</span><b>${kr(C.reduce((a,c)=>a+c.budget-c.left,0))}</b></div><div class="card"><span>Campaigns</span><b>${C.length}</b></div></div>
+  <div class="ptabs" role="tablist">${[['review','To review'],['camps','My campaigns'],['done','Reviewed']].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${t}</button>`).join('')}</div><div id="pb">${body()}</div>`;
   $$('.ptabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
-  $$('[data-a]').forEach(b=>b.onclick=()=>{const s=D.subs.find(x=>x.id===b.dataset.a),c=camp(s.camp);if(c.left<=0){toast('Budgeten är slut. Klippet kan inte godkännas.');return}
+  $$('[data-a]').forEach(b=>b.onclick=()=>{const s=D.subs.find(x=>x.id===b.dataset.a),c=camp(s.camp);if(c.left<=0){toast('The budget is spent. The clip can’t be approved.');return}
    s.views=s.views||Math.round(4000+Math.random()*120000);const gross=Math.min(s.views/1000*c.rate,c.cap,c.left);c.left=Math.round((c.left-gross)*100)/100;s.earn=Math.round(gross*0.9);s.status='approved';
-   const cl=user(s.user);if(cl)cl.balance=Math.round((cl.balance+s.earn)*100)/100;if(c.left<=0)c.status='closed';save();toast(`Godkänt: ${num(s.views)} visningar, ${kr(gross)} från budgeten.`);draw()});
-  $$('[data-r]').forEach(b=>b.onclick=()=>{const li=b.closest('.li'),id=b.dataset.r;li.querySelector('.acts').innerHTML=`<select class="rs" aria-label="Skäl" style="min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:14px Poppins,system-ui,sans-serif;padding:0 8px"><option>Följer inte briefen</option><option>Ren omuppladdning, ingen egen redigering</option><option>Misstänkta visningar</option><option>Fel plattform eller konto</option></select><button class="btn bad s" data-rc="${id}">Bekräfta</button>`;
-   li.querySelector('[data-rc]').onclick=()=>{const s=D.subs.find(x=>x.id===id);s.status='rejected';s.reason=li.querySelector('.rs').value;save();toast('Klippet avslogs. Klipparen ser skälet.');draw()}});
+   const cl=user(s.user);if(cl)cl.balance=Math.round((cl.balance+s.earn)*100)/100;if(c.left<=0)c.status='closed';save();toast(`Approved: ${num(s.views)} views, ${kr(gross)} from the budget.`);draw()});
+  $$('[data-r]').forEach(b=>b.onclick=()=>{const li=b.closest('.li'),id=b.dataset.r;li.querySelector('.acts').innerHTML=`<select class="rs" aria-label="Reason" style="min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:14px Poppins,system-ui,sans-serif;padding:0 8px"><option>Doesn’t follow the brief</option><option>Plain reupload, no editing</option><option>Suspicious views</option><option>Wrong platform or account</option></select><button class="btn bad s" data-rc="${id}">Confirm</button>`;
+   li.querySelector('[data-rc]').onclick=()=>{const s=D.subs.find(x=>x.id===id);s.status='rejected';s.reason=li.querySelector('.rs').value;save();toast('Clip rejected. The clipper can see the reason.');draw()}});
   const setS=async(id,st,msg)=>{if(await act(sb.from('campaigns').update({status:st}).eq('id',id),msg))V.panel()};
-  $$('[data-p]').forEach(b=>b.onclick=()=>setS(b.dataset.p,'paused','Kampanjen är pausad.'));
+  $$('[data-p]').forEach(b=>b.onclick=()=>setS(b.dataset.p,'paused','Campaign paused.'));
   $$('[data-pay]').forEach(b=>b.onclick=()=>payDlg(camp(b.dataset.pay),draw));
-  $$('[data-o]').forEach(b=>b.onclick=()=>setS(b.dataset.o,'open','Kampanjen är öppen igen.'));
-  $$('[data-x]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){setS(b.dataset.x,'closed','Kampanjen är avslutad. '+kr(camp(b.dataset.x).left)+' betalas tillbaka till dig inom några dagar.');return}b.dataset.sure=1;b.textContent='Säker? Klicka igen'})};
+  $$('[data-o]').forEach(b=>b.onclick=()=>setS(b.dataset.o,'open','Campaign reopened.'));
+  $$('[data-x]').forEach(b=>b.onclick=()=>{if(b.dataset.sure){setS(b.dataset.x,'closed','Campaign ended. '+kr(camp(b.dataset.x).left)+' will be refunded to you within 24 hours.');return}b.dataset.sure=1;b.textContent='Sure? Click again'})};
  draw()}
 
-V.ny=()=>{const u=me();if(!u){location.hash='logga-in';return}
- if(u.role==='admin'){$('#app').innerHTML=`<div class="empty">Adminkontot kan inte ansöka om kampanjer.</div>`;return}
+V.ny=()=>{const u=me();if(!u){location.hash='login';return}
+ if(u.role==='admin'){$('#app').innerHTML=`<div class="empty">The admin account can’t apply for campaigns.</div>`;return}
  D.drafts=D.drafts||{};
  const A=D.drafts[u.id]=(D.drafts[u.id]&&D.drafts[u.id].v===4)?D.drafts[u.id]:{v:4,gplat:'Roblox',glink:'',game:'',genre:'',cover:'',must:'',mats:[],files:[],budget:5000,rate:10,cap:500,plats:['tiktok','youtube','instagram'],managed:true,ok:false};
  if(!A.cap)A.cap=Math.max(50,Math.round(A.budget/10));A.managed=true;
- const STEPS=['Spelet','Klippen','Budget'];let step=0;
+ const STEPS=['Game','Clips','Budget'];let step=0;
  const norm=v=>{v=v.trim();if(!v)return'';if(!/^https?:\/\//i.test(v))v='https://'+v;return /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(v)?v:''};
- const kind=v=>/(drive|docs)\.google\.com/i.test(v)?'Google Drive':/dropbox\.com/i.test(v)?'Dropbox':/(youtube\.com|youtu\.be)/i.test(v)?'YouTube':/twitch\.tv/i.test(v)?'Twitch-klipp':/medal\.tv/i.test(v)?'Medal':'Länk';
- const PLAT={Roblox:{ph:'roblox.com/games/123456789/ditt-spel',re:/roblox\.com\/games\/(\d+)/i,ok:m=>`Roblox-spel ${m[1]} hittat`},
-  Fortnite:{ph:'Ökod, t.ex. 1234-5678-9012',re:/(\d{4}-\d{4}-\d{4})/,ok:m=>`Ökod ${m[1]} hittad`},
-  'PC och Steam':{ph:'store.steampowered.com/app/… eller hemsida',re:/\S+\.\S+/,ok:()=>'Länk tillagd'},
-  Mobil:{ph:'apps.apple.com/… eller play.google.com/…',re:/(apps\.apple\.com|play\.google\.com)/i,ok:()=>'Appbutik hittad'},
-  Minecraft:{ph:'Serveradress eller länk',re:/\S+\.\S+/,ok:()=>'Adress tillagd'},
-  Annat:{ph:'Länk till spelet',re:/\S+\.\S+/,ok:()=>'Länk tillagd'}};
- const GENRES=['Obby','Simulator','Tycoon','Skräck','FPS','Battle royale','Rollspel','Annat'];
+ const kind=v=>/(drive|docs)\.google\.com/i.test(v)?'Google Drive':/dropbox\.com/i.test(v)?'Dropbox':/(youtube\.com|youtu\.be)/i.test(v)?'YouTube':/twitch\.tv/i.test(v)?'Twitch clip':/medal\.tv/i.test(v)?'Medal':'Link';
+ const PLAT={Roblox:{ph:'roblox.com/games/123456789/your-game',re:/roblox\.com\/games\/(\d+)/i,ok:m=>`Roblox game ${m[1]} found`},
+  Fortnite:{ph:'Island code, e.g. 1234-5678-9012',re:/(\d{4}-\d{4}-\d{4})/,ok:m=>`Island code ${m[1]} found`},
+  'PC & Steam':{ph:'store.steampowered.com/app/… or website',re:/\S+\.\S+/,ok:()=>'Link added'},
+  Mobile:{ph:'apps.apple.com/… or play.google.com/…',re:/(apps\.apple\.com|play\.google\.com)/i,ok:()=>'App store found'},
+  Minecraft:{ph:'Server address or link',re:/\S+\.\S+/,ok:()=>'Address added'},
+  Other:{ph:'Link to the game',re:/\S+\.\S+/,ok:()=>'Link added'}};
+ const GENRES=['Obby','Simulator','Tycoon','Horror','FPS','Battle royale','RPG','Other'];
  const gm=()=>(A.glink.trim().match(PLAT[A.gplat].re)||null);
  const guess=v=>{let m=v.match(/roblox\.com\/games\/\d+\/([^/?#]+)/i)||v.match(/steampowered\.com\/app\/\d+\/([^/?#]+)/i);return m?decodeURIComponent(m[1]).replace(/[-_]+/g,' ').trim():''};
  const chips=(key,opts,multi)=>`<div class="chips">${opts.map(o=>{const v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;const on=multi?A[key].includes(v):A[key]===v;return `<button type="button" data-ch="${key}" data-v="${esc(v)}" data-m="${multi?1:0}" aria-pressed="${on}">${esc(t)}</button>`}).join('')}</div>`;
  const body=()=>{switch(step){
-  case 0:{const m=A.glink?gm():null;return `<h2>Vilket spel?</h2><p class="lead">Klistra in länken, så fyller vi i det vi kan.</p><div class="form">
+  case 0:{const m=A.glink?gm():null;return `<h2>Which game?</h2><p class="lead">Paste the link and we’ll fill in what we can.</p><div class="form">
    ${chips('gplat',Object.keys(PLAT))}
-   <div><div class="adder"><input id="f-glink" data-k="glink" placeholder="${esc(PLAT[A.gplat].ph)}" value="${esc(A.glink)}" autocomplete="off" aria-label="Länk till spelet"></div>
-    <p class="note" id="gl" style="margin-top:6px;${m?'color:var(--ok);font-weight:700':''}">${m?'✓ '+esc(PLAT[A.gplat].ok(m)):'Länken till spelet.'}</p></div>
-   <label for="f-game">Spelets namn</label><input id="f-game" data-k="game" maxlength="40" placeholder="t.ex. Obby Kaos" value="${esc(A.game)}">
+   <div><div class="adder"><input id="f-glink" data-k="glink" placeholder="${esc(PLAT[A.gplat].ph)}" value="${esc(A.glink)}" autocomplete="off" aria-label="Game link"></div>
+    <p class="note" id="gl" style="margin-top:6px;${m?'color:var(--ok);font-weight:700':''}">${m?'✓ '+esc(PLAT[A.gplat].ok(m)):'The link to your game.'}</p></div>
+   <label for="f-game">Game name</label><input id="f-game" data-k="game" maxlength="40" placeholder="e.g. Obby Chaos" value="${esc(A.game)}">
    <div><div class="lab">Genre</div>${chips('genre',GENRES)}</div>
-   <div><div class="lab">Omslagsbild (valfritt)</div>${A.cover?`<div class="cover"><img src="${esc(A.cover)}" alt="Omslagsbild"><button type="button" class="btn g s" id="rc">Byt bild</button></div>`:`<label class="drop" id="cdrop" for="ci"><b>Släpp en bild här</b><span>Skärmdump eller omslag från spelet</span></label>`}<input id="ci" type="file" accept="image/png,image/jpeg,image/webp" hidden></div></div>`}
-  case 1:return `<h2>Vad ska klippas?</h2><p class="lead">Berätta vad klippen ska visa. Har du egna klipp eller en trailer kan du länka dem.</p><div class="form">
-   <label for="f-must">Vad ska klippen visa?</label><textarea id="f-must" data-k="must" maxlength="500" style="min-height:110px" placeholder="${A.gplat==='Roblox'?'t.ex. roliga fails, de svåraste hoppen och när man vinner en runda':'t.ex. jumpscares, clutchar, roliga buggar och bossfighter'}">${esc(A.must)}</textarea>
-   <div><div class="lab">Material (valfritt)</div><div class="adder"><input id="ad-mats" placeholder="Google Drive-mapp, YouTube eller klipp" autocomplete="off" aria-label="Länk till material"><button type="button" class="btn p s" id="am">Lägg till</button></div>
-   ${A.mats.length||A.files.length?`<div class="lchips">${A.mats.map((v,i)=>`<span class="lchip"><b>${kind(v)}</b><span>${esc(v.replace(/^https?:\/\/(www\.)?/,''))}</span><button type="button" data-dm="${i}" aria-label="Ta bort">×</button></span>`).join('')}${A.files.map((f,i)=>`<span class="lchip"><b>Fil</b><span>${esc(f.name)}</span><button type="button" data-rf="${i}" aria-label="Ta bort">×</button></span>`).join('')}</div>`:''}
-   <label class="drop" id="drop" for="fi" style="margin-top:10px;padding:18px"><b>eller släpp filer här</b></label><input id="fi" type="file" multiple hidden>
-   <p class="note" style="margin-top:6px">Inget material? Då spelar klipparna själva och spelar in.</p></div></div>`;
-  default:return `<h2>Budget</h2><p class="lead">Dra i reglagen. Budgeten betalas in när ansökan är godkänd, och det som inte används får du tillbaka.</p><div class="form">
-   <div class="rng"><label for="r-bud">Budget <output id="o-bud"></output></label><input id="r-bud" type="range" min="2000" max="100000" step="500" value="${A.budget}"><div class="rl"><span>2 000 kr</span><span>100 000 kr</span></div></div>
-   <div class="rng"><label for="r-rate">Betalning per 1 000 visningar <output id="o-rate"></output></label><input id="r-rate" type="range" min="2" max="50" step="1" value="${A.rate}"><div class="rl"><span>2 kr</span><span>50 kr</span></div></div>
-   <div class="rng"><label for="r-cap">Tak per klipp <output id="o-cap"></output></label><input id="r-cap" type="range" min="50" max="${Math.max(50,Math.round(A.budget/2/50)*50)}" step="50" value="${A.cap}"><div class="rl"><span>50 kr</span><span id="cap-max"></span></div><p class="note" id="cap-n" style="margin-top:4px"></p></div>
-   <div><div class="lab">Var ska klippen postas?</div>${chips('plats',Object.entries(PL),true)}</div>
-   <div class="sum"><span>Räcker till ungefär <b id="s-views"></b> visningar</span><span>Minst <b id="s-clips"></b> klipp hinner nå taket</span></div>
-   <p class="note">ClippingNorth granskar alla klipp enligt din beskrivning. Du ser varje godkänt klipp i din panel och kan ta bort det inom 48 timmar.</p>
-   <label class="chk"><input type="checkbox" id="f-ok" ${A.ok?'checked':''}> <span>Jag får låta klippare använda spelet och materialet, inget spel om pengar, och jag godkänner <a href="#villkor" style="color:var(--acc);font-weight:700">villkoren</a>.</span></label></div>`}};
+   <div><div class="lab">Cover image (optional)</div>${A.cover?`<div class="cover"><img src="${esc(A.cover)}" alt="Cover image"><button type="button" class="btn g s" id="rc">Change image</button></div>`:`<label class="drop" id="cdrop" for="ci"><b>Drop an image here</b><span>A screenshot or cover art from the game</span></label>`}<input id="ci" type="file" accept="image/png,image/jpeg,image/webp" hidden></div></div>`}
+  case 1:return `<h2>What should be clipped?</h2><p class="lead">Describe what the clips should show. If you have your own clips or a trailer, link them.</p><div class="form">
+   <label for="f-must">What should the clips show?</label><textarea id="f-must" data-k="must" maxlength="500" style="min-height:110px" placeholder="${A.gplat==='Roblox'?'e.g. funny fails, the hardest jumps and winning a round':'e.g. jumpscares, clutches, funny bugs and boss fights'}">${esc(A.must)}</textarea>
+   <div><div class="lab">Material (optional)</div><div class="adder"><input id="ad-mats" placeholder="Google Drive folder, YouTube or clips" autocomplete="off" aria-label="Material link"><button type="button" class="btn p s" id="am">Add</button></div>
+   ${A.mats.length||A.files.length?`<div class="lchips">${A.mats.map((v,i)=>`<span class="lchip"><b>${kind(v)}</b><span>${esc(v.replace(/^https?:\/\/(www\.)?/,''))}</span><button type="button" data-dm="${i}" aria-label="Remove">×</button></span>`).join('')}${A.files.map((f,i)=>`<span class="lchip"><b>File</b><span>${esc(f.name)}</span><button type="button" data-rf="${i}" aria-label="Remove">×</button></span>`).join('')}</div>`:''}
+   <label class="drop" id="drop" for="fi" style="margin-top:10px;padding:18px"><b>or drop files here</b></label><input id="fi" type="file" multiple hidden>
+   <p class="note" style="margin-top:6px">No material? Clippers will play and record the game themselves.</p></div></div>`;
+  default:return `<h2>Budget</h2><p class="lead">Drag the sliders. You fund the budget once your application is approved, and anything unused is refunded.</p><div class="form">
+   <div class="rng"><label for="r-bud">Budget <output id="o-bud"></output></label><input id="r-bud" type="range" min="2000" max="100000" step="500" value="${A.budget}"><div class="rl"><span>2,000 SEK</span><span>100,000 SEK</span></div></div>
+   <div class="rng"><label for="r-rate">Pay per 1,000 views <output id="o-rate"></output></label><input id="r-rate" type="range" min="2" max="50" step="1" value="${A.rate}"><div class="rl"><span>2 SEK</span><span>50 SEK</span></div></div>
+   <div class="rng"><label for="r-cap">Cap per clip <output id="o-cap"></output></label><input id="r-cap" type="range" min="50" max="${Math.max(50,Math.round(A.budget/2/50)*50)}" step="50" value="${A.cap}"><div class="rl"><span>50 SEK</span><span id="cap-max"></span></div><p class="note" id="cap-n" style="margin-top:4px"></p></div>
+   <div><div class="lab">Where should clips be posted?</div>${chips('plats',Object.entries(PL),true)}</div>
+   <div class="sum"><span>Covers roughly <b id="s-views"></b> views</span><span>At least <b id="s-clips"></b> clips can hit the cap</span></div>
+   <p class="note">ClippingNorth reviews every clip against your brief. You’ll see each approved clip in your dashboard and can remove it within 48 hours.</p>
+   <label class="chk"><input type="checkbox" id="f-ok" ${A.ok?'checked':''}> <span>I have the rights to let clippers use the game and material, it involves no gambling, and I accept the <a href="#terms" style="color:var(--acc);font-weight:700">terms</a>.</span></label></div>`}};
  const check=()=>{switch(step){
-  case 0:if(!A.glink.trim())return 'Klistra in länken till spelet.';if(!gm())return A.gplat==='Roblox'?'Länken ska gå till spelets sida, t.ex. roblox.com/games/123456789/…':A.gplat==='Fortnite'?'Skriv ökoden, t.ex. 1234-5678-9012.':A.gplat==='Mobil'?'Länken ska gå till App Store eller Google Play.':'Det ser inte ut som en länk.';
-   if(!A.game.trim())return 'Skriv spelets namn.';return A.genre?'':'Välj en genre.';
-  case 1:return A.must.trim().length<20?'Beskriv vad klippen ska visa med minst 20 tecken.':'';
-  default:if(!(A.budget>=2000))return 'Minsta budget är 2 000 kr.';if(!(A.cap>=50&&A.cap<=A.budget))return 'Taket per klipp ska vara mellan 50 kr och budgeten.';if(!A.plats.length)return 'Välj minst en plattform.';return A.ok?'':'Kryssa i den sista rutan för att skicka.'}};
- const draw=()=>{$('#app').innerHTML=`<a href="#panel" class="note" style="font-weight:700;text-decoration:none">← Till panelen</a>
-  <div class="wiz card"><div class="wtop"><ol class="stepper">${STEPS.map((s,i)=>`<li class="${i<step?'done':i===step?'cur':''}"><button type="button" data-go="${i}" ${i>step?'disabled':''} aria-label="Steg ${i+1}: ${s}"><b>${i<step?'✓':i+1}</b><span>${s}</span></button></li>`).join('')}</ol></div>
+  case 0:if(!A.glink.trim())return 'Paste the link to your game.';if(!gm())return A.gplat==='Roblox'?'The link should go to the game page, e.g. roblox.com/games/123456789/…':A.gplat==='Fortnite'?'Enter the island code, e.g. 1234-5678-9012.':A.gplat==='Mobile'?'The link should go to the App Store or Google Play.':"That doesn’t look like a link.";
+   if(!A.game.trim())return 'Enter the game name.';return A.genre?'':'Pick a genre.';
+  case 1:return A.must.trim().length<20?'Describe what the clips should show in at least 20 characters.':'';
+  default:if(!(A.budget>=2000))return 'The minimum budget is 2,000 SEK.';if(!(A.cap>=50&&A.cap<=A.budget))return 'The cap per clip must be between 50 SEK and the budget.';if(!A.plats.length)return 'Pick at least one platform.';return A.ok?'':'Tick the last box to submit.'}};
+ const draw=()=>{$('#app').innerHTML=`<a href="#panel" class="note" style="font-weight:700;text-decoration:none">← Back to dashboard</a>
+  <div class="wiz card"><div class="wtop"><ol class="stepper">${STEPS.map((s,i)=>`<li class="${i<step?'done':i===step?'cur':''}"><button type="button" data-go="${i}" ${i>step?'disabled':''} aria-label="Step ${i+1}: ${s}"><b>${i<step?'✓':i+1}</b><span>${s}</span></button></li>`).join('')}</ol></div>
   ${body()}<p class="err" id="we" role="status"></p>
-  <div class="wnav">${step?'<button type="button" class="btn g" id="wb">Tillbaka</button>':'<span></span>'}<button type="button" class="btn p" id="wn">${step===STEPS.length-1?'Skicka ansökan':'Fortsätt'}</button></div></div>`;bind()};
- const resize=file=>new Promise((ok,no)=>{if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type))return no('Välj en bild i PNG, JPG eller WebP.');if(file.size>15e6)return no('Bilden är för stor, max 15 MB.');
-  const r=new FileReader();r.onerror=()=>no('Bilden kunde inte läsas.');r.onload=()=>{const im=new Image();im.onerror=()=>no('Bilden kunde inte läsas.');im.onload=()=>{const W=Math.min(960,im.width),H=Math.round(im.height*W/im.width);const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(im,0,0,W,H);ok(cv.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)});
+  <div class="wnav">${step?'<button type="button" class="btn g" id="wb">Back</button>':'<span></span>'}<button type="button" class="btn p" id="wn">${step===STEPS.length-1?'Submit application':'Continue'}</button></div></div>`;bind()};
+ const resize=file=>new Promise((ok,no)=>{if(!file||!/^image\/(png|jpeg|webp)$/.test(file.type))return no('Choose a PNG, JPG or WebP image.');if(file.size>15e6)return no('The image is too large, max 15 MB.');
+  const r=new FileReader();r.onerror=()=>no("The image couldn’t be read.");r.onload=()=>{const im=new Image();im.onerror=()=>no("The image couldn’t be read.");im.onload=()=>{const W=Math.min(960,im.width),H=Math.round(im.height*W/im.width);const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.getContext('2d').drawImage(im,0,0,W,H);ok(cv.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(file)});
  function bind(){
   $$('#app [data-k]').forEach(el=>el.oninput=()=>{A[el.dataset.k]=el.value;
-   if(el.dataset.k==='glink'){const m=gm(),gl=$('#gl');gl.textContent=m?'✓ '+PLAT[A.gplat].ok(m):'Länken till spelet.';gl.style.color=m?'var(--ok)':'';gl.style.fontWeight=m?'700':'';
+   if(el.dataset.k==='glink'){const m=gm(),gl=$('#gl');gl.textContent=m?'✓ '+PLAT[A.gplat].ok(m):'The link to your game.';gl.style.color=m?'var(--ok)':'';gl.style.fontWeight=m?'700':'';
     const g=guess(el.value),gi=$('#f-game');if(g&&!A.game.trim()){A.game=g.slice(0,40);gi.value=A.game}}save()});
   $$('[data-ch]').forEach(b=>b.onclick=()=>{const k=b.dataset.ch,v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;if(b.dataset.m==='1'){const i=A[k].indexOf(v);i<0?A[k].push(v):A[k].splice(i,1)}else A[k]=v;if(k==='gplat')A.glink='';save();draw()});
   $$('[data-bud]').forEach(b=>b.onclick=()=>{A.budget=+b.dataset.bud;save();draw()});
@@ -573,11 +568,11 @@ V.ny=()=>{const u=me();if(!u){location.hash='logga-in';return}
   if(rb){const upd=()=>{A.budget=+rb.value;A.rate=+rr.value;const mx=Math.max(50,Math.round(A.budget/2/50)*50);rcap.max=mx;if(+rcap.value>mx)rcap.value=mx;A.cap=+rcap.value;
     $('#o-bud').textContent=kr(A.budget);$('#o-rate').textContent=kr(A.rate);$('#o-cap').textContent=kr(A.cap);$('#cap-max').textContent=kr(mx);
     $('#s-views').textContent=num(A.budget/1.1/A.rate*1000);$('#s-clips').textContent=num(Math.floor(A.budget/1.1/A.cap));
-    $('#cap-n').textContent=`Ett klipp tjänar max ${kr(A.cap)}, alltså ${num(A.cap/A.rate*1000)} visningar. Visningar över det räknas inte.`;
+    $('#cap-n').textContent=`A clip earns at most ${kr(A.cap)}, which is ${num(A.cap/A.rate*1000)} views. Views beyond that don’t count.`;
     [rb,rr,rcap].forEach(r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%'))};
    [rb,rr,rcap].forEach(r=>{r.oninput=upd;r.onchange=()=>save()});upd()}
   const ok=$('#f-ok');if(ok)ok.onchange=()=>{A.ok=ok.checked;save()};
-  const am=$('#am'),ai=$('#ad-mats');if(am){const add=()=>{const v=norm(ai.value);if(!v){$('#we').textContent='Det ser inte ut som en länk.';return}if(!A.mats.includes(v))A.mats.push(v);save();draw();$('#ad-mats').focus()};am.onclick=add;ai.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};ai.onpaste=()=>setTimeout(()=>{if(norm(ai.value))add()},0)}
+  const am=$('#am'),ai=$('#ad-mats');if(am){const add=()=>{const v=norm(ai.value);if(!v){$('#we').textContent="That doesn’t look like a link.";return}if(!A.mats.includes(v))A.mats.push(v);save();draw();$('#ad-mats').focus()};am.onclick=add;ai.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();add()}};ai.onpaste=()=>setTimeout(()=>{if(norm(ai.value))add()},0)}
   $$('[data-dm]').forEach(b=>b.onclick=()=>{A.mats.splice(+b.dataset.dm,1);save();draw()});
   $$('[data-rf]').forEach(b=>b.onclick=()=>{A.files.splice(+b.dataset.rf,1);save();draw()});
   $$('[data-go]').forEach(b=>b.onclick=()=>{step=+b.dataset.go;draw()});
@@ -592,118 +587,118 @@ V.ny=()=>{const u=me();if(!u){location.hash='logga-in';return}
    const id=(u.handle+'-'+uid()).replace(/[^a-z0-9-]/g,''),cap=Math.min(A.cap,A.budget),g=A.game.trim();
    const raw=A.glink.trim(),gl=norm(raw),glink=/^https:\/\//.test(gl)&&A.gplat!=='Fortnite'&&A.gplat!=='Minecraft'?gl:'';
    const hasMat=A.mats.length||A.files.length;
-   const row={id,owner:u.id,type:u.kind==='company'?'company':'creator',game:g,gplat:A.gplat,glink,gcode:glink?'':raw,about:'',cover:A.cover,cat:A.genre,title:g+' – klippkampanj',descr:A.must.trim(),
-    tagline:A.gplat==='Fortnite'?`Spela ${g} i Fortnite`:A.gplat==='PC och Steam'||A.gplat==='Mobil'||A.gplat==='Annat'?`Spela ${g}`:`Spela ${g} på ${A.gplat}`,
-    src:hasMat?['Material från kreatören']:['Klipparna spelar själva'],budget:A.budget,rate:A.rate,cap,plats:A.plats.slice(),app:{mats:A.mats.slice(),files:A.files.slice(),must:A.must.trim()}};
-   const wn=$('#wn');wn.disabled=true;wn.textContent='Skickar...';
-   sb.from('campaigns').insert(row).then(async r=>{if(r.error){wn.disabled=false;wn.textContent='Skicka ansökan';return fail(r.error,'Kunde inte skicka: '+r.error.message)}delete D.drafts[u.id];save();await load();toast('Ansökan är skickad! Vi hör av oss inom 1–2 vardagar.');location.hash='panel'})}}
+   const row={id,owner:u.id,type:u.kind==='company'?'company':'creator',game:g,gplat:A.gplat,glink,gcode:glink?'':raw,about:'',cover:A.cover,cat:A.genre,title:g+' – clip campaign',descr:A.must.trim(),
+    tagline:A.gplat==='Fortnite'?`Play ${g} in Fortnite`:A.gplat==='PC & Steam'||A.gplat==='Mobile'||A.gplat==='Other'?`Play ${g}`:`Play ${g} on ${A.gplat}`,
+    src:hasMat?['Material from the creator']:['Clippers play the game themselves'],budget:A.budget,rate:A.rate,cap,plats:A.plats.slice(),app:{mats:A.mats.slice(),files:A.files.slice(),must:A.must.trim()}};
+   const wn=$('#wn');wn.disabled=true;wn.textContent='Sending...';
+   sb.from('campaigns').insert(row).then(async r=>{if(r.error){wn.disabled=false;wn.textContent='Submit application';return fail(r.error,'Could not submit: '+r.error.message)}delete D.drafts[u.id];save();await load();toast('Application sent! We’ll get back to you within 1–2 business days.');location.hash='panel'})}}
  draw()};
 
 /* ---------- admin ---------- */
 function panelAdmin(u){let tab='apps';
  const appCard=c=>{const a=c.app||{},o=user(c.owner)||{name:'?',color:'#999'};const lk=v=>isHttps(v)?`<a href="${esc(v)}" style="color:var(--acc);overflow-wrap:anywhere">${esc(v)}</a>`:esc(v||'–');
-  return `<details class="card" style="padding:0"><summary style="list-style:none;cursor:pointer;padding:18px;display:flex;gap:12px;align-items:center">${avatar(o,40)}<div style="flex:1"><b>${esc(c.title)}</b><div class="note">${c.type==='company'?'Spelföretag':'Spelkreatör'} · ${esc(o.name)} · ${esc(c.game||'')} · ${kr(c.budget)} · ${c.rate} kr / 1 000 · ${c.managed?'vi granskar':'granskar själv'}</div></div><span class="tag w">Ny ansökan</span></summary>
-  <div style="padding:0 18px 18px">${c.cover?`<img src="${esc(c.cover)}" alt="" style="width:100%;max-width:320px;border-radius:14px;margin-bottom:10px">`:''}<div class="kv"><span>Spel</span><b style="display:grid;gap:4px">${esc(c.game||'–')} · ${esc(c.gplat||'')}${c.glink?lk(c.glink):''}${c.gcode?esc(c.gcode):''}</b></div><div class="kv"><span>Material</span><b style="display:grid;gap:4px">${(a.mats||[]).map(lk).join('')}${(a.files||[]).map(f=>`<span>${esc(f.name)}</span>`).join('')||''}</b></div>
-  <p style="margin-top:10px"><b>Vad klippen ska visa:</b> <span style="color:var(--mute)">${esc(c.desc)}</span></p>
-  <div class="acts" style="justify-content:flex-start;margin-top:14px"><button class="btn ok s" data-ap="${c.id}">Godkänn ansökan</button><button class="btn bad s" data-dn="${c.id}">Neka</button></div></div></details>`};
+  return `<details class="card" style="padding:0"><summary style="list-style:none;cursor:pointer;padding:18px;display:flex;gap:12px;align-items:center">${avatar(o,40)}<div style="flex:1"><b>${esc(c.title)}</b><div class="note">${c.type==='company'?'Game studio':'Game creator'} · ${esc(o.name)} · ${esc(c.game||'')} · ${kr(c.budget)} · ${c.rate} SEK / 1,000 · ${c.managed?'we review':'self-review'}</div></div><span class="tag w">New application</span></summary>
+  <div style="padding:0 18px 18px">${c.cover?`<img src="${esc(c.cover)}" alt="" style="width:100%;max-width:320px;border-radius:14px;margin-bottom:10px">`:''}<div class="kv"><span>Game</span><b style="display:grid;gap:4px">${esc(c.game||'–')} · ${esc(c.gplat||'')}${c.glink?lk(c.glink):''}${c.gcode?esc(c.gcode):''}</b></div><div class="kv"><span>Material</span><b style="display:grid;gap:4px">${(a.mats||[]).map(lk).join('')}${(a.files||[]).map(f=>`<span>${esc(f.name)}</span>`).join('')||''}</b></div>
+  <p style="margin-top:10px"><b>What clips should show:</b> <span style="color:var(--mute)">${esc(c.desc)}</span></p>
+  <div class="acts" style="justify-content:flex-start;margin-top:14px"><button class="btn ok s" data-ap="${c.id}">Approve application</button><button class="btn bad s" data-dn="${c.id}">Decline</button></div></div></details>`};
  const draw=()=>{const R=D.camps.filter(c=>c.status==='review'),M=D.subs.filter(s=>s.status==='pending'&&(camp(s.camp)||{}).managed);
-  $('#app').innerHTML=`<div class="prof">${avatar(u,64)}<div><h1>Adminpanel</h1><p class="note">ClippingNorth</p></div></div>
-  <div class="kpis"><div class="card hl"><span>Nya ansökningar</span><b>${R.length}</b></div><div class="card"><span>Klipp att granska</span><b>${M.length}</b></div><div class="card"><span>Öppna kampanjer</span><b>${D.camps.filter(c=>c.status==='open').length}</b></div><div class="card"><span>Användare</span><b>${D.users.length}</b></div></div>
-  <div class="ptabs" role="tablist">${[['apps','Ansökningar'],['clips','Klipp vi granskar'],['views','Visningar'],['all','Alla kampanjer']].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${t}</button>`).join('')}</div>
-  <div>${tab==='apps'?(R.length?`<div style="display:grid;gap:12px">${R.map(appCard).join('')}</div>`:'<div class="empty">Inga nya ansökningar.</div>'):tab==='clips'?reviewHTML(M):tab==='views'?viewsHTML(D.subs.filter(s=>s.status==='approved'&&s.plat!=='youtube')):`<div class="cgrid">${D.camps.map(c=>`<a class="cc" href="#k-${esc(c.id)}"><div class="art">${art(c)}</div><div class="meta"><b>${esc(c.title)}</b><span>${cstat[c.status]||''}</span></div></a>`).join('')}</div>`}</div>`;
+  $('#app').innerHTML=`<div class="prof">${avatar(u,64)}<div><h1>Admin</h1><p class="note">ClippingNorth</p></div></div>
+  <div class="kpis"><div class="card hl"><span>New applications</span><b>${R.length}</b></div><div class="card"><span>Clips to review</span><b>${M.length}</b></div><div class="card"><span>Open campaigns</span><b>${D.camps.filter(c=>c.status==='open').length}</b></div><div class="card"><span>Users</span><b>${D.users.length}</b></div></div>
+  <div class="ptabs" role="tablist">${[['apps','Applications'],['clips','Clips to review'],['views','Views'],['all','All campaigns']].map(([k,t])=>`<button role="tab" data-t="${k}" aria-selected="${k===tab}">${t}</button>`).join('')}</div>
+  <div>${tab==='apps'?(R.length?`<div style="display:grid;gap:12px">${R.map(appCard).join('')}</div>`:'<div class="empty">No new applications.</div>'):tab==='clips'?reviewHTML(M):tab==='views'?viewsHTML(D.subs.filter(s=>s.status==='approved'&&s.plat!=='youtube')):`<div class="cgrid">${D.camps.map(c=>`<a class="cc" href="#k-${esc(c.id)}"><div class="art">${art(c)}</div><div class="meta"><b>${esc(c.title)}</b><span>${cstat[c.status]||''}</span></div></a>`).join('')}</div>`}</div>`;
   $$('.ptabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
-  $$('[data-ap]').forEach(b=>b.onclick=async()=>{if(await act(sb.from('campaigns').update({status:'pay',admin_note:''}).eq('id',b.dataset.ap),'Ansökan godkänd. Kreatören kan nu betala in budgeten.'))V.panel()});
-  $$('[data-dn]').forEach(b=>b.onclick=()=>{const box=b.parentElement;box.innerHTML=`<select class="rs" aria-label="Skäl" style="min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:14px Poppins,system-ui,sans-serif;padding:0 8px"><option>Kanalen kunde inte verifieras</option><option>För lite material att klippa</option><option>Briefen är otydlig</option><option>Innehållet bryter mot reglerna</option></select><button class="btn bad s" data-dc>Bekräfta</button>`;
-   box.querySelector('[data-dc]').onclick=async()=>{if(await act(sb.from('campaigns').update({status:'denied',admin_note:box.querySelector('.rs').value}).eq('id',b.dataset.dn),'Ansökan nekad. Kreatören ser skälet.'))V.panel()}});
+  $$('[data-ap]').forEach(b=>b.onclick=async()=>{if(await act(sb.from('campaigns').update({status:'pay',admin_note:''}).eq('id',b.dataset.ap),'Application approved. The creator can now fund the budget.'))V.panel()});
+  $$('[data-dn]').forEach(b=>b.onclick=()=>{const box=b.parentElement;box.innerHTML=`<select class="rs" aria-label="Reason" style="min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:14px Poppins,system-ui,sans-serif;padding:0 8px"><option>Channel couldn’t be verified</option><option>Not enough material to clip</option><option>The brief is unclear</option><option>Content breaks the rules</option></select><button class="btn bad s" data-dc>Confirm</button>`;
+   box.querySelector('[data-dc]').onclick=async()=>{if(await act(sb.from('campaigns').update({status:'denied',admin_note:box.querySelector('.rs').value}).eq('id',b.dataset.dn),'Application declined. The creator can see the reason.'))V.panel()}});
   bindReview(draw)};
  draw()}
 const isHttps=v=>/^https:\/\/[^\s/]+\.[^\s]+$/i.test(String(v||''));
-function reviewHTML(P){return P.length?`<div class="card list">${P.map(s=>{const cl=user(s.user)||{id:'',name:'?',color:'#999'};const c=camp(s.camp);return `<div class="li"><a href="#p-${esc(cl.id)}" title="${esc(cl.name)}">${avatar(cl,40)}</a><div><div class="t">${esc(cl.name)} · ${PL[s.plat]} · ${esc(c.title)}</div><div class="s">${esc(s.url)} · ${s.t}</div></div><div class="acts"><a class="btn g s" href="${esc(s.url)}" target="_blank" rel="noopener">Öppna</a><input class="vin" type="number" min="0" step="1" value="${s.views||''}" placeholder="Visningar" aria-label="Visningar" data-vi="${s.id}"><button class="btn ok s" data-a="${s.id}">Godkänn</button><button class="btn bad s" data-r="${s.id}">Avslå</button></div></div>`}).join('')}</div><p class="note" style="margin-top:10px">YouTube-visningar hämtas automatiskt. För TikTok och Instagram: öppna klippet och skriv in visningarna.</p>`:`<div class="empty">Inga klipp väntar på granskning.</div>`}
+function reviewHTML(P){return P.length?`<div class="card list">${P.map(s=>{const cl=user(s.user)||{id:'',name:'?',color:'#999'};const c=camp(s.camp);return `<div class="li"><a href="#p-${esc(cl.id)}" title="${esc(cl.name)}">${avatar(cl,40)}</a><div><div class="t">${esc(cl.name)} · ${PL[s.plat]} · ${esc(c.title)}</div><div class="s">${esc(s.url)} · ${s.t}</div></div><div class="acts"><a class="btn g s" href="${esc(s.url)}" target="_blank" rel="noopener">Open</a><input class="vin" type="number" min="0" step="1" value="${s.views||''}" placeholder="Views" aria-label="Views" data-vi="${s.id}"><button class="btn ok s" data-a="${s.id}">Approve</button><button class="btn bad s" data-r="${s.id}">Reject</button></div></div>`}).join('')}</div><p class="note" style="margin-top:10px">YouTube views are fetched automatically. For TikTok and Instagram, open the clip and enter the views.</p>`:`<div class="empty">No clips waiting for review.</div>`}
 function bindReview(draw){
- $$('[data-a]').forEach(b=>b.onclick=async()=>{const s=D.subs.find(x=>x.id===b.dataset.a),c=camp(s.camp);if(c.left<=0){toast('Budgeten är slut.');return}
+ $$('[data-a]').forEach(b=>b.onclick=async()=>{const s=D.subs.find(x=>x.id===b.dataset.a),c=camp(s.camp);if(c.left<=0){toast('The budget is spent.');return}
   const vi=$(`[data-vi="${s.id}"]`),v=Math.max(0,Math.round(+(vi&&vi.value)||0));
-  if(await act(sb.from('submissions').update({status:'approved',views:v}).eq('id',s.id),`Godkänt med ${num(v)} visningar.`))V.panel()});
- $$('[data-r]').forEach(b=>b.onclick=()=>{const li=b.closest('.li'),id=b.dataset.r;li.querySelector('.acts').innerHTML=`<select class="rs" aria-label="Skäl" style="min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:14px Poppins,system-ui,sans-serif;padding:0 8px"><option>Följer inte briefen</option><option>Ren omuppladdning, ingen egen redigering</option><option>Misstänkta visningar</option><option>Fel plattform eller konto</option></select><button class="btn bad s" data-rc="${id}">Bekräfta</button>`;
-  li.querySelector('[data-rc]').onclick=async()=>{if(await act(sb.from('submissions').update({status:'rejected',reason:li.querySelector('.rs').value}).eq('id',id),'Klippet avslogs. Klipparen ser skälet.'))V.panel()}});
+  if(await act(sb.from('submissions').update({status:'approved',views:v}).eq('id',s.id),`Approved with ${num(v)} views.`))V.panel()});
+ $$('[data-r]').forEach(b=>b.onclick=()=>{const li=b.closest('.li'),id=b.dataset.r;li.querySelector('.acts').innerHTML=`<select class="rs" aria-label="Reason" style="min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:14px Poppins,system-ui,sans-serif;padding:0 8px"><option>Doesn’t follow the brief</option><option>Plain reupload, no editing</option><option>Suspicious views</option><option>Wrong platform or account</option></select><button class="btn bad s" data-rc="${id}">Confirm</button>`;
+  li.querySelector('[data-rc]').onclick=async()=>{if(await act(sb.from('submissions').update({status:'rejected',reason:li.querySelector('.rs').value}).eq('id',id),'Clip rejected. The clipper can see the reason.'))V.panel()}});
  $$('[data-vu]').forEach(b=>b.onclick=async()=>{const vi=$(`[data-vi="${b.dataset.vu}"]`),v=Math.max(0,Math.round(+(vi&&vi.value)||0));
-  if(await act(sb.from('submissions').update({views:v}).eq('id',b.dataset.vu),`Visningarna är uppdaterade: ${num(v)}.`))V.panel()})}
-function viewsHTML(P){return P.length?`<div class="card list">${P.map(s=>{const cl=user(s.user)||{id:'',name:'?',color:'#999'};const c=camp(s.camp)||{title:'?'};return `<div class="li"><span class="tag n">${PL[s.plat]}</span><div><div class="t">${esc(cl.name)} · ${esc(c.title)}</div><div class="s">${esc(s.url)} · ${kr(s.earn)} intjänat</div></div><div class="acts"><a class="btn g s" href="${esc(s.url)}" target="_blank" rel="noopener">Öppna</a><input class="vin" type="number" min="0" step="1" value="${s.views}" aria-label="Visningar" data-vi="${s.id}"><button class="btn p s" data-vu="${s.id}">Spara</button></div></div>`}).join('')}</div>`:'<div class="empty">Inga godkända klipp än.</div>'}
-function payDlg(c,after){dlg().innerHTML=`<div class="dl"><h2>Betala in budgeten</h2><p class="dm">Ansökan är godkänd. Betala in hela budgeten via vår betalpartner Stripe så går kampanjen live direkt. Pengarna betalas ut till klippare för godkända klipp, och det som inte används får du tillbaka när kampanjen avslutas.</p>
- <div class="ckr on"><span>Att betala</span><b>${kr(c.budget)}</b></div><div class="ckr on"><span>Betalning till klippare</span><b>${c.rate} kr / 1 000 visningar</b></div><div class="ckr on"><span>Tak per klipp</span><b>${kr(c.cap)}</b></div>
- <button class="btn p" type="button" id="py" style="width:100%">Betala ${kr(c.budget)} med Stripe</button><p class="note" style="text-align:center">Du skickas till Stripes säkra betalsida.</p><button class="btn g s" type="button" id="px">Avbryt</button></div>`;
- dlg().showModal();$('#px').onclick=()=>dlg().close();$('#py').onclick=async()=>{const b=$('#py');b.disabled=true;b.textContent='Öppnar Stripe...';const r=await fn('checkout',{campaign:c.id});if(r.url){location.href=r.url;return}b.disabled=false;b.textContent='Betala '+kr(c.budget)+' med Stripe';toast(r.error||'Kunde inte öppna betalningen.')}}
+  if(await act(sb.from('submissions').update({views:v}).eq('id',b.dataset.vu),`Views updated: ${num(v)}.`))V.panel()})}
+function viewsHTML(P){return P.length?`<div class="card list">${P.map(s=>{const cl=user(s.user)||{id:'',name:'?',color:'#999'};const c=camp(s.camp)||{title:'?'};return `<div class="li"><span class="tag n">${PL[s.plat]}</span><div><div class="t">${esc(cl.name)} · ${esc(c.title)}</div><div class="s">${esc(s.url)} · ${kr(s.earn)} earned</div></div><div class="acts"><a class="btn g s" href="${esc(s.url)}" target="_blank" rel="noopener">Open</a><input class="vin" type="number" min="0" step="1" value="${s.views}" aria-label="Views" data-vi="${s.id}"><button class="btn p s" data-vu="${s.id}">Save</button></div></div>`}).join('')}</div>`:'<div class="empty">No approved clips yet.</div>'}
+function payDlg(c,after){dlg().innerHTML=`<div class="dl"><h2>Fund the budget</h2><p class="dm">Your application is approved. Fund the full budget through our payment partner Stripe and the campaign goes live right away. The money is paid to clippers for approved clips, and anything unused is refunded when the campaign ends.</p>
+ <div class="ckr on"><span>To pay</span><b>${kr(c.budget)}</b></div><div class="ckr on"><span>Pay to clippers</span><b>${c.rate} SEK / 1,000 views</b></div><div class="ckr on"><span>Cap per clip</span><b>${kr(c.cap)}</b></div>
+ <button class="btn p" type="button" id="py" style="width:100%">Pay ${kr(c.budget)} with Stripe</button><p class="note" style="text-align:center">You’ll be sent to Stripe’s secure checkout.</p><button class="btn g s" type="button" id="px">Cancel</button></div>`;
+ dlg().showModal();$('#px').onclick=()=>dlg().close();$('#py').onclick=async()=>{const b=$('#py');b.disabled=true;b.textContent='Opening Stripe...';const r=await fn('checkout',{campaign:c.id});if(r.url){location.href=r.url;return}b.disabled=false;b.textContent='Pay '+kr(c.budget)+' with Stripe';toast(r.error||"Couldn’t open checkout.")}}
 
-V.profil=pid=>{const u=me();let p=pid?user(pid):u;if(!p){if(!u){location.hash='logga-in';return}$('#app').innerHTML='<div class="empty">Profilen finns inte.</div>';return}
+V.profil=pid=>{const u=me();let p=pid?user(pid):u;if(!p){if(!u){location.hash='login';return}$('#app').innerHTML='<div class="empty">This profile doesn’t exist.</div>';return}
  const own=u&&u.id===p.id;
  const camps=D.camps.filter(c=>c.owner===p.id&&['open','paused'].includes(c.status)),S=D.subs.filter(s=>s.user===p.id&&s.status==='approved');
  const link=s=>{const t=String(s||'').trim();if(!t)return'';const h=/^https:\/\//.test(t)?t:'https://'+t.replace(/^\/+/,'');return /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[^\s]*)?$/i.test(h)?`<a href="${esc(h)}">${esc(t.replace(/^https?:\/\//,''))}</a>`:''};
- const view=()=>{$('#app').innerHTML=`<div class="prof">${avatar(p,96)}<div style="flex:1"><span class="pill">${p.role==='admin'?'ClippingNorth':p.kind==='company'?'Spelföretag':D.camps.some(c=>c.owner===p.id)?'Spelkreatör':'Klippare'}</span><h1 style="margin-top:8px">${esc(p.name)}</h1><p class="note">@${esc(p.handle)}</p><p style="margin-top:8px;max-width:56ch">${esc(p.bio||'')}</p><div class="socials">${link(p.plats)}</div></div>${own?'<button class="btn g" type="button" id="ed">Redigera profil</button>':''}</div>
-  ${D.camps.some(c=>c.owner===p.id)?`<h2 style="font-size:26px;margin-bottom:14px">Aktiva kampanjer</h2>${camps.length?`<div class="cgrid">${camps.map(ccard).join('')}</div>`:'<div class="empty">Inga aktiva kampanjer just nu.</div>'}`
-  :`<div class="kpis"><div class="card"><span>Godkända klipp</span><b>${S.length}</b></div><div class="card"><span>Godkända visningar</span><b>${num(S.reduce((a,s)=>a+s.views,0))}</b></div><div class="card"><span>Kampanjer</span><b>${new Set(S.map(s=>s.camp)).size}</b></div><div class="card"><span>Medlem sedan</span><b>2026</b></div></div>
-  ${own?`<div class="card" style="max-width:640px"><h2 style="font-size:24px">Kopplade konton</h2><p class="note" style="margin:6px 0 10px">Du kan bara lämna in klipp från konton du har kopplat.</p><div class="list">${Object.keys(PFULL).map(x=>{const l=(p.links||{})[x];return `<div class="li"><span class="ic" style="width:34px;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:800">${PICON[x]}</span><div><div class="t">${PFULL[x]}</div><div class="s">${l?'@'+esc(l.handle)+' · kopplat '+l.at:'Inte kopplat'}</div></div><div class="acts">${l?`<button class="btn bad s" data-un="${x}">Koppla från</button>`:`<button class="btn p s" data-ln="${x}">Koppla</button>`}</div></div>`}).join('')}</div></div>`:''}`}`;
+ const view=()=>{$('#app').innerHTML=`<div class="prof">${avatar(p,96)}<div style="flex:1"><span class="pill">${p.role==='admin'?'ClippingNorth':p.kind==='company'?'Game studio':D.camps.some(c=>c.owner===p.id)?'Game creator':'Clipper'}</span><h1 style="margin-top:8px">${esc(p.name)}</h1><p class="note">@${esc(p.handle)}</p><p style="margin-top:8px;max-width:56ch">${esc(p.bio||'')}</p><div class="socials">${link(p.plats)}</div></div>${own?'<button class="btn g" type="button" id="ed">Edit profile</button>':''}</div>
+  ${D.camps.some(c=>c.owner===p.id)?`<h2 style="font-size:26px;margin-bottom:14px">Active campaigns</h2>${camps.length?`<div class="cgrid">${camps.map(ccard).join('')}</div>`:'<div class="empty">No active campaigns right now.</div>'}`
+  :`<div class="kpis"><div class="card"><span>Approved clips</span><b>${S.length}</b></div><div class="card"><span>Approved views</span><b>${num(S.reduce((a,s)=>a+s.views,0))}</b></div><div class="card"><span>Campaigns</span><b>${new Set(S.map(s=>s.camp)).size}</b></div><div class="card"><span>Member since</span><b>2026</b></div></div>
+  ${own?`<div class="card" style="max-width:640px"><h2 style="font-size:24px">Connected accounts</h2><p class="note" style="margin:6px 0 10px">You can only submit clips from accounts you’ve connected.</p><div class="list">${Object.keys(PFULL).map(x=>{const l=(p.links||{})[x];return `<div class="li"><span class="ic" style="width:34px;height:34px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:800">${PICON[x]}</span><div><div class="t">${PFULL[x]}</div><div class="s">${l?'@'+esc(l.handle)+' · connected '+l.at:'Not connected'}</div></div><div class="acts">${l?`<button class="btn bad s" data-un="${x}">Disconnect</button>`:`<button class="btn p s" data-ln="${x}">Connect</button>`}</div></div>`}).join('')}</div></div>`:''}`}`;
   const ed=$('#ed');if(ed)ed.onclick=edit;
   $$('[data-ln]').forEach(b=>b.onclick=()=>connectDlg(b.dataset.ln,p,()=>{dlg().close();p=user(p.id);view()}));
-  $$('[data-un]').forEach(b=>b.onclick=async()=>{const nl={...(p.links||{})};delete nl[b.dataset.un];if(await act(sb.from('profiles').update({links:nl}).eq('id',p.id),'Kontot är bortkopplat.')){p=user(p.id);view()}})};
- const edit=()=>{let col=p.color;$('#app').innerHTML=`<div class="card" style="max-width:640px"><h1 style="font-size:36px">Redigera profil</h1>
+  $$('[data-un]').forEach(b=>b.onclick=async()=>{const nl={...(p.links||{})};delete nl[b.dataset.un];if(await act(sb.from('profiles').update({links:nl}).eq('id',p.id),'Account disconnected.')){p=user(p.id);view()}})};
+ const edit=()=>{let col=p.color;$('#app').innerHTML=`<div class="card" style="max-width:640px"><h1 style="font-size:36px">Edit profile</h1>
   <form class="form" id="ef" novalidate style="margin-top:18px">
-  <label for="en">Namn</label><input id="en" maxlength="30" value="${esc(p.name)}">
-  <label for="eh">Användarnamn</label><input id="eh" maxlength="24" value="${esc(p.handle)}">
-  <label for="eb">Om dig</label><textarea id="eb" maxlength="200">${esc(p.bio||'')}</textarea>
-  <label for="es">Länk till din kanal</label><input id="es" maxlength="80" value="${esc(p.plats||'')}" placeholder="twitch.tv/dittnamn">
-  <div><div style="font-weight:700;font-size:14px;margin-bottom:8px">Profilfärg</div><div class="colors" id="ec">${COLORS.map(c=>`<button type="button" style="background:${c}" data-c="${c}" aria-label="Färg ${c}" aria-pressed="${c===col}"></button>`).join('')}</div></div>
-  <label class="chk"><input type="checkbox" id="ea" ${p.adult?'checked':''}> Jag är 18 år eller äldre</label>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" type="submit">Spara</button><button class="btn g" type="button" id="ex">Avbryt</button></div><p class="err" id="ee" role="status"></p></form></div>`;
+  <label for="en">Name</label><input id="en" maxlength="30" value="${esc(p.name)}">
+  <label for="eh">Username</label><input id="eh" maxlength="24" value="${esc(p.handle)}">
+  <label for="eb">About you</label><textarea id="eb" maxlength="200">${esc(p.bio||'')}</textarea>
+  <label for="es">Link to your channel</label><input id="es" maxlength="80" value="${esc(p.plats||'')}" placeholder="twitch.tv/yourname">
+  <div><div style="font-weight:700;font-size:14px;margin-bottom:8px">Profile color</div><div class="colors" id="ec">${COLORS.map(c=>`<button type="button" style="background:${c}" data-c="${c}" aria-label="Color ${c}" aria-pressed="${c===col}"></button>`).join('')}</div></div>
+  <label class="chk"><input type="checkbox" id="ea" ${p.adult?'checked':''}> I’m 18 or older</label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn p" type="submit">Save</button><button class="btn g" type="button" id="ex">Cancel</button></div><p class="err" id="ee" role="status"></p></form></div>`;
   $('#ec').onclick=e=>{const b=e.target.closest('button');if(!b)return;col=b.dataset.c;$$('#ec button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
   $('#ex').onclick=view;
   $('#ef').onsubmit=e=>{e.preventDefault();const n=$('#en').value.trim(),h=$('#eh').value.trim().replace(/^@/,'').toLowerCase();
-   if(!n)return void($('#ee').textContent='Skriv ett namn.');if(!/^[a-z0-9_.]{2,24}$/.test(h))return void($('#ee').textContent='Användarnamnet får bara innehålla a–z, 0–9, punkt och understreck.');
-   if(D.users.some(x=>x.handle===h&&x.id!==p.id))return void($('#ee').textContent='Användarnamnet är upptaget.');
-   act(sb.from('profiles').update({name:n,handle:h,bio:$('#eb').value.trim(),plats:$('#es').value.trim(),color:col,adult:$('#ea').checked}).eq('id',p.id),'Profilen är sparad.','Kunde inte spara. Användarnamnet kan vara upptaget.').then(ok=>{if(!ok)return;p=user(p.id);header('profil');view()})}};
+   if(!n)return void($('#ee').textContent='Enter a name.');if(!/^[a-z0-9_.]{2,24}$/.test(h))return void($('#ee').textContent='Usernames can only contain a–z, 0–9, dots and underscores.');
+   if(D.users.some(x=>x.handle===h&&x.id!==p.id))return void($('#ee').textContent='That username is taken.');
+   act(sb.from('profiles').update({name:n,handle:h,bio:$('#eb').value.trim(),plats:$('#es').value.trim(),color:col,adult:$('#ea').checked}).eq('id',p.id),'Profile saved.',"Couldn’t save. The username may be taken.").then(ok=>{if(!ok)return;p=user(p.id);header('profile');view()})}};
  view()};
 
 V.auth=mode=>{
- const box=()=>{$('#app').innerHTML=`<div class="auth"><div class="card authbox"><svg class="mark"><use href="#logo"/></svg>${mode==='join'?`<h1 style="font-size:40px">Skapa konto</h1><p class="lead" style="margin-bottom:16px">Gratis. Med samma konto kan du både klippa och starta kampanjer.</p>
- <form class="form" id="af" novalidate> <label for="an">Namn</label><input id="an" autocomplete="name" maxlength="30">
- <label for="ae">E-post</label><input id="ae" type="email" autocomplete="email" placeholder="namn@exempel.se">
- <label for="ap">Lösenord</label><input id="ap" type="password" autocomplete="new-password"><p class="note" style="margin-top:-6px">Minst 8 tecken.</p>
- <label class="chk"><input type="checkbox" id="aa"> Jag är 18 år eller äldre (krävs för uttag utan målsman)</label>
- <label class="chk"><input type="checkbox" id="at"> Jag är minst 13 år och godkänner <a href="#villkor" style="color:var(--acc);font-weight:700">villkoren</a></label>
- <button class="btn p" type="submit">Skapa konto</button><p class="err" id="ae2" role="status"></p></form><p class="note" style="text-align:center;margin-top:14px">Har du redan ett konto? <a href="#logga-in" style="color:var(--acc);font-weight:700">Logga in</a></p>`
- :`<h1 style="font-size:40px">Logga in</h1><p class="lead" style="margin-bottom:16px">Välkommen tillbaka.</p>
- <form class="form" id="af" novalidate><label for="ae">E-post</label><input id="ae" type="email" autocomplete="email"><label for="ap">Lösenord</label><input id="ap" type="password" autocomplete="current-password"><button class="btn p" type="submit">Logga in</button><p class="err" id="ae2" role="status"></p></form>
- <p class="note" style="text-align:center;margin-top:12px"><a href="#" id="fpw" style="color:var(--acc);font-weight:700">Glömt lösenordet?</a></p>
- <p class="note" style="text-align:center;margin-top:14px">Inget konto? <a href="#skapa-konto" style="color:var(--acc);font-weight:700">Skapa konto</a></p>`}</div></div>`;
-  const fp=$('#fpw');if(fp)fp.onclick=async e=>{e.preventDefault();const em=$('#ae').value.trim();if(!em)return void($('#ae2').textContent='Skriv din e-post först.');const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'#profil'});$('#ae2').textContent=r.error?r.error.message:'Vi har skickat en länk till din e-post.'};
+ const box=()=>{$('#app').innerHTML=`<div class="auth"><div class="card authbox"><svg class="mark"><use href="#logo"/></svg>${mode==='join'?`<h1 style="font-size:40px">Sign up</h1><p class="lead" style="margin-bottom:16px">Free. One account lets you clip and run campaigns.</p>
+ <form class="form" id="af" novalidate> <label for="an">Name</label><input id="an" autocomplete="name" maxlength="30">
+ <label for="ae">Email</label><input id="ae" type="email" autocomplete="email" placeholder="name@example.com">
+ <label for="ap">Password</label><input id="ap" type="password" autocomplete="new-password"><p class="note" style="margin-top:-6px">At least 8 characters.</p>
+ <label class="chk"><input type="checkbox" id="aa"> I’m 18 or older (required to withdraw without a parent or guardian)</label>
+ <label class="chk"><input type="checkbox" id="at"> I’m at least 13 and accept the <a href="#terms" style="color:var(--acc);font-weight:700">terms</a></label>
+ <button class="btn p" type="submit">Sign up</button><p class="err" id="ae2" role="status"></p></form><p class="note" style="text-align:center;margin-top:14px">Already have an account? <a href="#login" style="color:var(--acc);font-weight:700">Log in</a></p>`
+ :`<h1 style="font-size:40px">Log in</h1><p class="lead" style="margin-bottom:16px">Welcome back.</p>
+ <form class="form" id="af" novalidate><label for="ae">Email</label><input id="ae" type="email" autocomplete="email"><label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password"><button class="btn p" type="submit">Log in</button><p class="err" id="ae2" role="status"></p></form>
+ <p class="note" style="text-align:center;margin-top:12px"><a href="#" id="fpw" style="color:var(--acc);font-weight:700">Forgot password?</a></p>
+ <p class="note" style="text-align:center;margin-top:14px">No account? <a href="#signup" style="color:var(--acc);font-weight:700">Sign up</a></p>`}</div></div>`;
+  const fp=$('#fpw');if(fp)fp.onclick=async e=>{e.preventDefault();const em=$('#ae').value.trim();if(!em)return void($('#ae2').textContent='Enter your email first.');const r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname+'#profile'});$('#ae2').textContent=r.error?r.error.message:'We sent a link to your email.'};
   $('#af').onsubmit=async e=>{e.preventDefault();const em=$('#ae').value.trim().toLowerCase(),pw=$('#ap').value,er=$('#ae2'),bt=$('#af button[type=submit]');
-   if(mode==='login'){bt.disabled=true;const r=await sb.auth.signInWithPassword({email:em,password:pw});bt.disabled=false;if(r.error)return void(er.textContent=/confirm/i.test(r.error.message)?'Bekräfta din e-post först – kolla inkorgen.':'Fel e-post eller lösenord.');await load();const u=me();toast(`Inloggad som ${u?u.name:em}.`);location.hash='panel';return}
-   const n=$('#an').value.trim();if(!n)return void(er.textContent='Skriv ditt namn.');
-   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return void(er.textContent='Skriv en e-post som namn@exempel.se.');
-   if(pw.length<8)return void(er.textContent='Lösenordet ska vara minst 8 tecken.');
-   if(!$('#at').checked)return void(er.textContent='Godkänn villkoren för att fortsätta.');
+   if(mode==='login'){bt.disabled=true;const r=await sb.auth.signInWithPassword({email:em,password:pw});bt.disabled=false;if(r.error)return void(er.textContent=/confirm/i.test(r.error.message)?'Confirm your email first – check your inbox.':'Wrong email or password.');await load();const u=me();toast(`Logged in as ${u?u.name:em}.`);location.hash='panel';return}
+   const n=$('#an').value.trim();if(!n)return void(er.textContent='Enter your name.');
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return void(er.textContent='Enter an email like name@example.com.');
+   if(pw.length<8)return void(er.textContent='Your password must be at least 8 characters.');
+   if(!$('#at').checked)return void(er.textContent='Accept the terms to continue.');
    bt.disabled=true;const r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:n,adult:$('#aa').checked},emailRedirectTo:location.origin+location.pathname+'#panel'}});bt.disabled=false;
-   if(r.error)return void(er.textContent=/registered|exists/i.test(r.error.message)?'Det finns redan ett konto med den e-posten.':r.error.message);
-   if(!r.data.session){$('#app').innerHTML=`<div class="auth"><div class="card authbox"><svg class="mark"><use href="#logo"/></svg><h1 style="font-size:36px">Kolla din e-post</h1><p class="lead">Vi har skickat en länk till <b>${esc(em)}</b>. Klicka på den för att aktivera kontot.</p></div></div>`;return}
-   await load();toast(`Välkommen, ${n}!`);location.hash='panel'}};
+   if(r.error)return void(er.textContent=/registered|exists/i.test(r.error.message)?'An account with that email already exists.':r.error.message);
+   if(!r.data.session){$('#app').innerHTML=`<div class="auth"><div class="card authbox"><svg class="mark"><use href="#logo"/></svg><h1 style="font-size:36px">Check your email</h1><p class="lead">We sent a link to <b>${esc(em)}</b>. Click it to activate your account.</p></div></div>`;return}
+   await load();toast(`Welcome, ${n}!`);location.hash='panel'}};
  box()};
 
 /* ---------- routing ---------- */
-const STATIC={'':'home',kreatorer:'kreatorer',villkor:'villkor'};
+const STATIC={'':'home',creators:'kreatorer',terms:'villkor'};
 function route(){const h=location.hash.slice(1);let v=h;
  $('#nav').classList.remove('open');
  const st=STATIC[h]!==undefined?STATIC[h]:null;
  ['home','kreatorer','villkor','app'].forEach(x=>$('#v-'+x).hidden=true);
  if(st){$('#v-'+st).hidden=false}else{$('#v-app').hidden=false;
-  if(h==='kampanjer')V.kampanjer();
-  else if(h.startsWith('k-')){v='kampanjer';V.kampanj(h.slice(2))}
+  if(h==='campaigns')V.kampanjer();
+  else if(h.startsWith('k-')){v='campaigns';V.kampanj(h.slice(2))}
   else if(h==='panel')V.panel();
-  else if(h==='ny-kampanj')V.ny();
-  else if(h==='profil')V.profil();
+  else if(h==='new-campaign')V.ny();
+  else if(h==='profile')V.profil();
   else if(h.startsWith('p-'))V.profil(h.slice(2));
-  else if(h==='skapa-konto')V.auth('join');
-  else if(h==='logga-in')V.auth('login');
+  else if(h==='signup')V.auth('join');
+  else if(h==='login')V.auth('login');
   else{$('#v-app').hidden=true;$('#v-home').hidden=false;v=''}}
  header(v);window.scrollTo(0,0);
- document.title='ClippingNorth'+({kampanjer:' – kampanjer',kreatorer:' – för kreatörer',panel:' – panel',profil:' – profil'}[v]||'');
+ document.title='ClippingNorth'+({campaigns:' – Campaigns',creators:' – For creators',panel:' – Dashboard',profile:' – Profile'}[v]||'');
  if(!st||st==='home')drawHome()}
 window.addEventListener('hashchange',route);
 
@@ -716,22 +711,22 @@ T.forEach(x=>$('#tb-'+x).onclick=()=>tab(x));
 const rs=d=>{const r=$('#rail');if(r.firstElementChild)r.scrollBy({left:d*(r.firstElementChild.offsetWidth+20),behavior:'smooth'})};
 $('#rp').onclick=()=>rs(-1);$('#rn').onclick=()=>rs(1);
 $('#pf').onsubmit=e=>{e.preventDefault();const u=$('#pl').value.trim(),o=$('#est');
- if(!/^https?:\/\/(www\.)?(tiktok\.com|youtube\.com|youtu\.be|instagram\.com)\//.test(u)){o.innerHTML='<p class="err">Klistra in en länk till ett klipp på TikTok, YouTube eller Instagram.</p>';return}
+ if(!/^https?:\/\/(www\.)?(tiktok\.com|youtube\.com|youtu\.be|instagram\.com)\//.test(u)){o.innerHTML='<p class="err">Paste a link to a clip on TikTok, YouTube or Instagram.</p>';return}
  let h=0;for(const ch of u)h=(h*31+ch.charCodeAt(0))>>>0;const v=20000+h%380000;
- o.innerHTML=`<p>Med ${num(v)} visningar på en kampanj som betalar 10 kr per 1 000:</p><b>${kr(v/100*.9)}</b><p class="note">Exempel med påhittade visningar.</p>`};
+ o.innerHTML=`<p>With ${num(v)} views on a campaign paying 10 SEK per 1,000:</p><b>${kr(v/100*.9)}</b><p class="note">Example with made-up views.</p>`};
 let done=false;function count(){if(done)return;done=true;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);$('#pn').textContent=kr(1233*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-const FAQ=[['Hur funkar kampanjerna?','Spelkreatörer och spelföretag lägger upp kampanjer med en budget och en betalning. Du gör korta klipp, postar dem på dina egna konton, lämnar in länkarna och får betalt för de godkända visningarna.'],['Hur mycket kan jag tjäna?','Det beror på kampanjens betalning och hur många visningar dina klipp får. Varje kampanj har ett tak per klipp.'],['Hur verifieras visningarna?','Du kopplar ditt konto, och vi läser visningarna från plattformen. Misstänkta klipp granskas av en människa.'],['Vilken avgift tar ClippingNorth?','Vi behåller 10 % av det du tjänar, dras vid utbetalning.'],['Hur gammal måste jag vara?','Du kan klippa från 13 år. Uttag kräver 18 år, eller att en målsman står för kontot.']];
+const FAQ=[['How do campaigns work?','Game creators and studios post campaigns with a budget and a rate. You make short clips, post them on your own accounts, submit the links and get paid for approved views.'],['How much can I earn?',"It depends on the campaign’s rate and how many views your clips get. Each campaign has a cap per clip."],['How are views verified?','You connect your account and we read the views from the platform. Suspicious clips are reviewed by a person.'],['What fee does ClippingNorth take?','We keep 10% of what you earn, deducted at payout.'],['How old do I have to be?','You can clip from age 13. Withdrawals require you to be 18, or a parent or guardian to own the account.']];
 $('#faq').insertAdjacentHTML('beforeend',FAQ.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join(''));
 
-/* ---------- kreatörssida ---------- */
+/* ---------- creators page ---------- */
 const cols=[['#6d3cff','#1c0f4d'],['#9b5cff','#2a1052'],['#4b2bd9','#120a3a'],['#c06bff','#35104a'],['#7c4dff','#1a0d3d'],['#5a2ee6','#160b40']];
 $('#wall').innerHTML=Array.from({length:36},(_,i)=>`<i style="--c1:${cols[i%6][0]};--c2:${cols[i%6][1]}"></i>`).join('');
-function bcalc(){const b=+$('#bb').value,r=+$('#br').value;$('#bbo').textContent=kr(b);$('#bro').textContent=kr(r);$('#bv').textContent=num(b/1.1/r*1000);$('#bf').textContent=`Av ${kr(b)} går cirka ${kr(b/1.1)} till klipparna. Det som inte används får du tillbaka.`}
+function bcalc(){const b=+$('#bb').value,r=+$('#br').value;$('#bbo').textContent=kr(b);$('#bro').textContent=kr(r);$('#bv').textContent=num(b/1.1/r*1000);$('#bf').textContent=`Of ${kr(b)}, about ${kr(b/1.1)} goes to clippers. Anything unused is refunded.`}
 ['#bb','#br'].forEach(s=>$(s).addEventListener('input',bcalc));bcalc();
 
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'||ev==='USER_UPDATED')load().then(()=>{header(location.hash.slice(1))})});
 if(location.hash.includes('access_token')||location.hash.includes('error_description'))history.replaceState(null,'',location.pathname+'#panel');
-$('#app').innerHTML='<div class="empty">Laddar...</div>';
+$('#app').innerHTML='<div class="empty">Loading...</div>';
 load().then(route);
 }
 </script>
