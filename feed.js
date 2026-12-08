@@ -1,10 +1,10 @@
-/* ClippingNorth – kampanjflöde i TikTok-stil (#flode) */
+/* ClippingNorth – TikTok-style campaign feed (#feed) */
 (() => {
   const cfg = window.CN_CONFIG; if (!cfg || !window.supabase) return;
   const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, { auth: { persistSession: false } });
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const kr = n => Math.round(n).toLocaleString('sv-SE') + ' kr';
-  const PCOL = { Roblox: '#e2231a', Fortnite: '#7b2ff7', 'PC och Steam': '#1b2838', Konsol: '#0070d1', Mobil: '#0f8a5f', Minecraft: '#3c8527', Annat: '#5c5a68' };
+  const kr = n => Math.round(n).toLocaleString('en-US') + ' SEK';
+  const PCOL = { Roblox: '#e2231a', Fortnite: '#7b2ff7', 'PC & Steam': '#1b2838', Console: '#0070d1', Mobile: '#0f8a5f', Minecraft: '#3c8527', Other: '#5c5a68' };
   const PL = { tiktok: 'TikTok', youtube: 'Shorts', instagram: 'Reels' };
   const ytId = u => (String(u).match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/) || [])[1];
 
@@ -38,20 +38,20 @@
   document.head.appendChild(css);
 
   const box = document.createElement('div'); box.id = 'cnfeed'; box.hidden = true;
-  box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Kampanjflöde');
+  box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Campaign feed');
   document.body.appendChild(box);
-  let prev = 'kampanjer', loaded = false;
+  let prev = 'campaigns', loaded = false;
 
   async function draw() {
-    box.innerHTML = `<button class="x" type="button" aria-label="Stäng flödet">✕</button><div class="lg">Kampanjflöde</div><div class="em">Laddar…</div>`;
+    box.innerHTML = `<button class="x" type="button" aria-label="Close feed">✕</button><div class="lg">Campaign feed</div><div class="em">Loading…</div>`;
     box.querySelector('.x').onclick = close;
     const [c, p] = await Promise.all([
       sb.from('campaigns').select('id,owner,type,game,gplat,cover,title,descr,cat,budget,left_amt,rate,cap,plats,app,status').eq('status', 'open'),
       sb.from('profiles').select('id,name,color')]);
-    if (c.error) { box.querySelector('.em').textContent = 'Kunde inte ladda kampanjer.'; return; }
+    if (c.error) { box.querySelector('.em').textContent = 'Could not load campaigns.'; return; }
     const who = Object.fromEntries((p.data || []).map(x => [x.id, x]));
     const L = (c.data || []).sort((a, b) => b.rate - a.rate);
-    if (!L.length) { box.querySelector('.em').innerHTML = 'Inga öppna kampanjer just nu.<br><br><a href="#kampanjer" style="color:#b79bff;font-weight:800">Till kampanjer</a>'; return; }
+    if (!L.length) { box.querySelector('.em').innerHTML = 'No open campaigns right now.<br><br><a href="#campaigns" style="color:#b79bff;font-weight:800">Browse campaigns</a>'; return; }
     box.querySelector('.em').remove();
     box.insertAdjacentHTML('beforeend', L.map((x, i) => {
       const o = who[x.owner] || { name: '', color: '#6d3cff' }, col = PCOL[x.gplat] || '#5c5a68';
@@ -61,21 +61,21 @@
       return `<section class="fd" data-yt="${esc(yt || '')}" aria-label="${esc(x.game)}">
         <div class="bg" style="${bg}"></div>
         <div class="in">
-          <span class="pt" style="background:${col}">${esc(x.gplat || 'Spel')}</span>
+          <span class="pt" style="background:${col}">${esc(x.gplat || 'Game')}</span>
           <h2>${esc(x.game)}</h2>
-          <div class="by">${esc(o.name)} · ${x.type === 'company' ? 'Spelföretag' : 'Spelkreatör'}${x.cat ? ' · ' + esc(x.cat) : ''}</div>
-          <div class="pay">${kr(x.rate)} <small>per 1 000 visningar · tak ${kr(x.cap)}</small></div>
+          <div class="by">${esc(o.name)} · ${x.type === 'company' ? 'Game studio' : 'Game creator'}${x.cat ? ' · ' + esc(x.cat) : ''}</div>
+          <div class="pay">${kr(x.rate)} <small>per 1,000 views · cap ${kr(x.cap)}</small></div>
           <p class="ds" style="margin:0">${esc(x.descr)}</p>
           <div class="tags">${(x.plats || []).map(k => `<span>${PL[k] || k}</span>`).join('')}</div>
           <div class="mt"><i style="width:${pct}%"></i></div>
-          <div class="row"><span>${kr(x.left_amt)} kvar</span><span>av ${kr(x.budget)}</span></div>
-          <div class="bt"><a class="go" href="#k-${esc(x.id)}">Klipp det här</a><button class="sh" type="button" data-sh="${esc(x.id)}" aria-label="Dela">Dela</button></div>
-        </div>${i === 0 && L.length > 1 ? '<div class="hint">Scrolla för nästa ↓</div>' : ''}</section>`;
+          <div class="row"><span>${kr(x.left_amt)} left</span><span>of ${kr(x.budget)}</span></div>
+          <div class="bt"><a class="go" href="#k-${esc(x.id)}">Clip this</a><button class="sh" type="button" data-sh="${esc(x.id)}" aria-label="Share">Share</button></div>
+        </div>${i === 0 && L.length > 1 ? '<div class="hint">Scroll for next ↓</div>' : ''}</section>`;
     }).join(''));
     box.querySelectorAll('.go').forEach(a => a.onclick = () => { box.hidden = true; document.body.style.overflow = ''; });
     box.querySelectorAll('[data-sh]').forEach(b => b.onclick = async () => {
       const url = location.origin + location.pathname + '#k-' + b.dataset.sh;
-      try { if (navigator.share) await navigator.share({ title: 'ClippingNorth', url }); else { await navigator.clipboard.writeText(url); b.textContent = 'Kopierad!'; } } catch (e) {}
+      try { if (navigator.share) await navigator.share({ title: 'ClippingNorth', url }); else { await navigator.clipboard.writeText(url); b.textContent = 'Copied!'; } } catch (e) {}
     });
     const io = new IntersectionObserver(es => es.forEach(e => {
       const s = e.target, id = s.dataset.yt; if (!id) return;
@@ -87,24 +87,24 @@
     loaded = true;
   }
   function open() { box.hidden = false; document.body.style.overflow = 'hidden'; if (!loaded) draw(); box.focus?.(); }
-  function close() { box.hidden = true; document.body.style.overflow = ''; location.hash = prev === 'flode' ? 'kampanjer' : prev; }
+  function close() { box.hidden = true; document.body.style.overflow = ''; location.hash = prev === 'feed' ? 'campaigns' : prev; }
   function check() {
     const h = location.hash.slice(1);
-    if (h === 'flode') { setTimeout(open, 0); } else { if (!box.hidden) { box.hidden = true; document.body.style.overflow = ''; } prev = h; }
+    if (h === 'feed') { setTimeout(open, 0); } else { if (!box.hidden) { box.hidden = true; document.body.style.overflow = ''; } prev = h; }
   }
   window.addEventListener('hashchange', check);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
 
-  // Länkar: i menyn och en knapp på kampanjsidan
+  // Links: in the menu and a button on the campaigns page
   const addLinks = () => {
     const nav = document.getElementById('nav');
-    if (nav && !nav.querySelector('[href="#flode"]')) {
-      const a = document.createElement('a'); a.href = '#flode'; a.textContent = 'Flöde';
-      const k = nav.querySelector('[href="#kampanjer"]'); k ? k.after(a) : nav.prepend(a);
+    if (nav && !nav.querySelector('[href="#feed"]')) {
+      const a = document.createElement('a'); a.href = '#feed'; a.textContent = 'Feed';
+      const k = nav.querySelector('[href="#campaigns"]'); k ? k.after(a) : nav.prepend(a);
     }
     const flt = document.getElementById('flt');
     if (flt && !document.getElementById('fdbtn')) {
-      const b = document.createElement('a'); b.id = 'fdbtn'; b.href = '#flode'; b.textContent = '▶ Scrolla som TikTok';
+      const b = document.createElement('a'); b.id = 'fdbtn'; b.href = '#feed'; b.textContent = '▶ Scroll like TikTok';
       b.style.cssText = 'min-height:44px;padding:0 16px;border-radius:999px;background:#6d3cff;color:#fff;font:700 14px Poppins,system-ui,sans-serif;display:inline-flex;align-items:center;text-decoration:none';
       flt.prepend(b);
     }
