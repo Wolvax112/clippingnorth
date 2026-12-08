@@ -96,7 +96,7 @@
   const K = document.createElement('div'); K.id = 'cn-k'; K.hidden = true;
   K.innerHTML = '<div class="bx" role="dialog" aria-label="Search"><input placeholder="Search campaigns, games or pages…" aria-label="Search"><ul role="listbox"></ul><div class="ft">↑↓ select · Enter open · Esc close</div></div>';
   document.body.appendChild(K);
-  const PAGES = [['#campaigns', 'All campaigns', 'Page'], ['#feed', 'Campaign feed (TikTok mode)', 'Page'], ['#panel', 'My dashboard', 'Page'], ['#new-campaign', 'Apply for a campaign', 'Page'], ['#creators', 'For creators and studios', 'Page'], ['#profile', 'My profile', 'Page'], ['#terms', 'Terms', 'Page']];
+  const PAGES = [['#campaigns', 'All campaigns', 'Page'], ['#panel', 'My dashboard', 'Page'], ['#new-campaign', 'Apply for a campaign', 'Page'], ['#creators', 'For creators and studios', 'Page'], ['#profile', 'My profile', 'Page'], ['#terms', 'Terms', 'Page']];
   let sel = 0, res = [];
   const drawK = () => {
     const q = K.querySelector('input').value.toLowerCase().trim();
