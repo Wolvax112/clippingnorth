@@ -80,8 +80,11 @@ header .wrap{display:flex;align-items:center;gap:30px;height:72px}
 .paste{display:flex;gap:8px;margin-top:16px;padding:6px;border:2px solid var(--line);border-radius:18px;background:var(--bg);flex-wrap:wrap}
 .paste input{flex:1 1 220px;border:0;background:none;color:var(--ink);font:16px "Poppins",system-ui,sans-serif;padding:0 10px;min-height:48px}
 .est b{display:block;font-size:44px;font-weight:900;letter-spacing:-.04em;color:var(--acc)}
-.payout{max-width:400px;margin:0 auto;text-align:left;background:linear-gradient(180deg,var(--card),var(--accsoft))}
-.payout .n{font-size:clamp(46px,8vw,62px);font-weight:900;letter-spacing:-.05em;color:var(--acc);margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pic{display:flex;justify-content:center;gap:6px;margin-top:12px}.pic span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--bg);color:var(--mute);font-size:10px;font-weight:800;opacity:.55;transition:opacity .2s,background .2s,color .2s}.pic span.on{opacity:1;background:var(--ink);color:var(--bg)}
+.hidd{border-top:2px solid var(--line);margin-top:16px;padding-top:18px;display:grid;justify-items:center;gap:12px}.hidd .blur{position:relative;display:grid;place-items:center}.hidd .blur b{filter:blur(9px);user-select:none;font-size:44px;font-weight:900;letter-spacing:-.04em;color:var(--ink)}.hidd .blur span{position:absolute;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mute);background:color-mix(in srgb,var(--card) 70%,transparent);padding:3px 8px;border-radius:6px}.hidd p{color:var(--mute);max-width:32ch}
+.live{display:inline-flex;align-items:center;gap:6px}.live i{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:lv 1.4s infinite}@keyframes lv{50%{opacity:.3}}
+.payout{max-width:460px;margin:0 auto;text-align:left;background:linear-gradient(180deg,var(--card),var(--accsoft))}
+.payout .n{font-size:clamp(36px,7vw,56px);font-weight:900;letter-spacing:-.05em;color:var(--acc);margin-top:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stats{text-align:center;padding:clamp(56px,8vw,100px) 0 20px;display:grid;gap:48px}
 .stats b{display:block;font-size:clamp(64px,12vw,124px);font-weight:900;letter-spacing:-.06em;line-height:1;color:var(--acc)}.stats b.k{color:var(--ink)}
 .stats span{display:block;margin-top:12px;color:var(--mute);font-size:17px;font-weight:500}
@@ -115,11 +118,12 @@ header .wrap{display:flex;align-items:center;gap:30px;height:72px}
   </div>
   <div class="tp" id="tp-post" role="tabpanel" aria-labelledby="tb-post" hidden>
     <div class="card box"><p style="color:var(--mute);font-weight:500">Paste a clip you’ve posted and see what it would have earned.</p>
-      <form class="paste" id="pf" novalidate><input id="pl" type="url" placeholder="https://tiktok.com/@you/video/…" aria-label="Clip link"><button class="btn p" type="submit">See what you’d earn</button></form>
+      <form class="paste" id="pf" novalidate><input id="pl" type="url" placeholder="https://tiktok.com/@you/video/…" aria-label="Clip link"><button class="btn p" type="submit">See your earnings</button></form>
+      <div class="pic" id="pic" aria-hidden="true"><span data-p="tiktok">TT</span><span data-p="youtube">YT</span><span data-p="instagram">IG</span></div>
       <div class="est" id="est" role="status" style="margin-top:14px"></div></div>
   </div>
   <div class="tp" id="tp-earn" role="tabpanel" aria-labelledby="tb-earn" hidden>
-    <div class="card payout"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--mute)"><span>Your payout after fees</span><span class="pill">Live campaign</span></div><div class="n" id="pn">0 SEK</div></div>
+    <div class="card payout"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;color:var(--mute)"><span>Your payout after fees</span><span class="pill live"><i></i>Live campaign</span></div><div class="n" id="pn">0 SEK</div></div>
     <a class="btn p" href="#campaigns" style="margin-top:22px">Start clipping</a>
   </div>
 </div>
@@ -706,11 +710,14 @@ function tab(k){T.forEach(x=>{$('#tb-'+x).setAttribute('aria-selected',x===k);$(
 T.forEach(x=>$('#tb-'+x).onclick=()=>tab(x));
 const rs=d=>{const r=$('#rail');if(r.firstElementChild)r.scrollBy({left:d*(r.firstElementChild.offsetWidth+20),behavior:'smooth'})};
 $('#rp').onclick=()=>rs(-1);$('#rn').onclick=()=>rs(1);
+const plat=u=>/tiktok\.com/i.test(u)?'tiktok':/(youtube\.com|youtu\.be)/i.test(u)?'youtube':/instagram\.com/i.test(u)?'instagram':'';
+$('#pl').oninput=()=>{const p=plat($('#pl').value);$$('#pic span').forEach(s=>s.classList.toggle('on',s.dataset.p===p))};
 $('#pf').onsubmit=e=>{e.preventDefault();const u=$('#pl').value.trim(),o=$('#est');
  if(!/^https?:\/\/(www\.)?(tiktok\.com|youtube\.com|youtu\.be|instagram\.com)\//.test(u)){o.innerHTML='<p class="err">Paste a link to a clip on TikTok, YouTube or Instagram.</p>';return}
- let h=0;for(const ch of u)h=(h*31+ch.charCodeAt(0))>>>0;const v=20000+h%380000;
- o.innerHTML=`<p>With ${num(v)} views on a campaign paying 10 SEK per 1,000:</p><b>${kr(v/100*.9)}</b><p class="note">Example with made-up views.</p>`};
-let done=false;function count(){if(done)return;done=true;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);$('#pn').textContent=kr(1233*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ let h=0;for(const ch of u)h=(h*31+ch.charCodeAt(0))>>>0;const v=20000+h%380000,amt=kr(v/100*.9);
+ o.innerHTML=me()?`<div class="hidd"><b style="font-size:44px">${amt}</b><p>Estimate for ${num(v)} views at 10 SEK per 1,000.</p><a class="btn p" href="#campaigns">Find a campaign</a></div>`
+  :`<div class="hidd"><div class="blur"><b>${amt}</b><span>ESTIMATE HIDDEN</span></div><p>Create a free account to see your estimate and start earning.</p><a class="btn p" href="#signup">Sign up</a></div>`};
+function count(){const t0=performance.now();document.dispatchEvent(new Event('cn-confetti'));const f=t=>{const k=Math.min(1,(t-t0)/1300);$('#pn').textContent=(1480.59*(1-(1-k)**3)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0SEK';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const FAQ=[['How do campaigns work?','Game creators and studios post campaigns with a budget and a rate. You make short clips, post them on your own accounts, submit the links and get paid for approved views.'],['How much can I earn?',"It depends on the campaign’s rate and how many views your clips get. Each campaign has a cap per clip."],['How are views verified?','You connect your account and we read the views from the platform. Suspicious clips are reviewed by a person.'],['What fee does ClippingNorth take?','We keep 10% of what you earn, deducted at payout.'],['How old do I have to be?','You can clip from age 13. Withdrawals require you to be 18, or a parent or guardian to own the account.']];
 $('#faq').insertAdjacentHTML('beforeend',FAQ.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join(''));
 
