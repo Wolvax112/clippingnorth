@@ -2,7 +2,7 @@
 (() => {
   const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
   if (!document.querySelector('link[href*="family=Archivo"]')) addCss('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
-  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=2');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=3');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -118,9 +118,58 @@
     if (e.key === 'Escape' && !K.hidden) closeK();
   });
 
+
+  /* Interaction layer: tilt, live clip clock, scroll moments */
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  function tilt(el, max) {
+    if (el.dataset.tilt || reduce || !fine) return; el.dataset.tilt = '1';
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateY(${x * max}deg) rotateX(${-y * max}deg) translateY(-4px)`;
+      el.style.setProperty('--mx', (x + .5) * 100 + '%'); el.style.setProperty('--my', (y + .5) * 100 + '%');
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  }
+  const once = (el, fn, th = .5) => {
+    if (!el || el.dataset.once) return; el.dataset.once = '1';
+    if (reduce || !('IntersectionObserver' in window)) return fn();
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { threshold: th });
+    io.observe(el);
+  };
+  const countTo = (el, to, fmt, ms = 1100) => {
+    const t0 = performance.now();
+    const f = t => { const k = Math.min(1, (t - t0) / ms); el.textContent = fmt(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  };
+  setInterval(() => {
+    const c = $('.cn-clip'); if (!c) return;
+    if (!c.dataset.t0) c.dataset.t0 = performance.now();
+    const p = ((performance.now() - c.dataset.t0) % 9000) / 9000, s = Math.floor(p * 30);
+    const tEl = c.querySelector('.top span:last-child'); if (tEl) tEl.textContent = `0:${String(s).padStart(2, '0')} / 0:30`;
+    c.querySelectorAll('.cuts span').forEach((x, i) => x.classList.toggle('on', i === (p < .33 ? 0 : p < .66 ? 1 : 2)));
+  }, 250);
+  function fx() {
+    $('.cc, .banner').forEach(el => tilt(el, 7));
+    const clip = $('.cn-clip'); if (clip) tilt(clip, 10);
+    // stats count up
+    $('.stats b').forEach(b => once(b, () => {
+      const m = b.textContent.match(/^(\d+)(.*)$/); if (!m || +m[1] === 0) return;
+      countTo(b, +m[1], v => Math.round(v) + m[2], 900);
+    }));
+    // step 2: review flips to approved
+    const st = $('.how .step');
+    if (st[1]) once(st[1], () => setTimeout(() => { const t = st[1].querySelector('.tag.w'); if (t) { t.className = 'tag ok cn-pop'; t.textContent = 'Approved'; } }, 900));
+    // step 3: balance counts up
+    if (st[2]) once(st[2], () => { const b = [...st[2].querySelectorAll('.card div')].find(d => /SEK/.test(d.textContent) && !d.children.length); if (b) countTo(b, 1480, v => num(v) + ' SEK', 1300); });
+    // campaign page: drop the game card when it only repeats the cover
+    $('#app .game').forEach(g => { const t = g.children[1]; if (t && !t.textContent.trim()) g.remove(); });
+    // step 1 mock: join button gives feedback before navigating
+    $('.how .step:first-child .btn.p').forEach(b => { if (b.dataset.j) return; b.dataset.j = '1'; b.addEventListener('click', e => { if (b.dataset.done) return; e.preventDefault(); b.dataset.done = '1'; b.textContent = 'Joined ✓'; b.classList.add('cn-pop'); setTimeout(() => { location.hash = 'campaigns'; }, 700); }); });
+  }
+
   /* Run after each re-render */
   let q = false;
-  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); onScroll(); }); };
+  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); fx(); onScroll(); }); };
   new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const tEl = $('#toast'); if (tEl) new MutationObserver(watchToast).observe(tEl, { attributes: true, childList: true, characterData: true, subtree: true });
   loadCamps().then(() => { const h = $('#v-home .hero'); if (h) h.dataset.ui = ''; tick(); });
