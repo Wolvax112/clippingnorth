@@ -364,3 +364,13 @@ p,.lead,.note,li{letter-spacing:-.005em}
 .flt button[aria-pressed=true]:hover,.chips button[aria-pressed=true]:hover{background:var(--ink)!important}
 footer a:hover,.more:hover{color:var(--ink)!important}
 .faq summary{font-weight:600!important}.faq summary:hover{color:var(--ink)!important;opacity:.75}
+
+/* Campaigns: no box, bigger type, quiet underline */
+@media(min-width:861px){
+  .nav a[href="#campaigns"],.nav a[href="#campaigns"]:hover,.nav a[href="#campaigns"][aria-current=page]{background:none!important;box-shadow:none!important;border:0!important;padding:4px 2px!important;transform:none!important;color:var(--ink)!important;opacity:1}
+  .nav a[href="#campaigns"]{position:relative;font-size:20px!important;font-weight:650!important;letter-spacing:-.03em!important;transition:color .25s ease!important}
+  .nav a[href="#campaigns"]::after{content:""!important;display:block!important;position:absolute;left:50%;right:auto;bottom:-6px;width:18px;height:2px;border-radius:2px;background:var(--acc);transform:translateX(-50%) scaleX(.55);opacity:.65;transition:transform .3s cubic-bezier(.25,.1,.25,1),opacity .3s ease}
+  .nav a[href="#campaigns"]:hover::after,.nav a[href="#campaigns"][aria-current=page]::after{transform:translateX(-50%) scaleX(1);opacity:1}
+  .nav a[href="#campaigns"]:hover{color:color-mix(in srgb,var(--ink) 82%,var(--acc))!important}
+  .nav a[href="#campaigns"]:active{opacity:.7}
+}
