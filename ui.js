@@ -1,8 +1,8 @@
 /* ClippingNorth – design layer v2: fonts, hero clip, calculator, Ctrl+K, theme */
 (() => {
   const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
-  if (!document.querySelector('link[href*="family=Archivo"]')) addCss('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
-  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=10');
+  if (!document.querySelector('link[href*="family=Geist"]')) addCss('https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=11');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
