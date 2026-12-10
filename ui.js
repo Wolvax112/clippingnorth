@@ -2,7 +2,7 @@
 (() => {
   const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
   if (!document.querySelector('link[href*="family=Archivo"]')) addCss('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
-  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=8');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=9');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
