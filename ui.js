@@ -2,7 +2,7 @@
 (() => {
   const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
   if (!document.querySelector('link[href*="family=Archivo"]')) addCss('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
-  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=3');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=4');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -166,6 +166,10 @@
     // step 1 mock: join button gives feedback before navigating
     $('.how .step:first-child .btn.p').forEach(b => { if (b.dataset.j) return; b.dataset.j = '1'; b.addEventListener('click', e => { if (b.dataset.done) return; e.preventDefault(); b.dataset.done = '1'; b.textContent = 'Joined ✓'; b.classList.add('cn-pop'); setTimeout(() => { location.hash = 'campaigns'; }, 700); }); });
   }
+
+  /* Page and tab changes fade in */
+  const appEl = $('#app');
+  if (appEl && !reduce) new MutationObserver(() => { appEl.classList.remove('cn-in'); void appEl.offsetWidth; appEl.classList.add('cn-in'); }).observe(appEl, { childList: true });
 
   /* Run after each re-render */
   let q = false;
