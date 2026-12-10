@@ -285,3 +285,9 @@ footer{background:transparent!important;border-top:1px solid color-mix(in srgb,v
 
 }
 @media(max-width:600px){.flt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.flt::-webkit-scrollbar{display:none}.flt button{flex:none}.flt input{flex:0 0 230px}.flt select{flex:none}}
+
+/* find rail coverflow */
+.rail{position:relative;padding-inline:calc(50% - min(200px,32vw))!important;scroll-behavior:auto!important;gap:14px!important;align-items:center}
+.rail .banner{flex-basis:min(400px,64vw)!important}
+.rail .banner{transform:scale(var(--cf,1));transition:transform .12s linear,opacity .12s linear,box-shadow .2s;transform-origin:center}
+.rail .banner.cn-mid{box-shadow:0 30px 60px -28px color-mix(in srgb,var(--acc) 70%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 50%,transparent)!important}
