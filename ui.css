@@ -196,3 +196,11 @@ footer h5{font-stretch:85%;font-size:15px}
 @keyframes cnfq{from{opacity:0;transform:translateY(-4px)}}
 .rail{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){.cn-pop,.faq details[open] p{animation:none!important}}
+
+/* calm page changes */
+.view:not([hidden]),.tp:not([hidden]),#app.cn-in{animation:cnin .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes cnin{from{opacity:0;transform:translateY(8px)}}
+.nav a{transition:color .15s,border-color .15s}
+a,button{-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:auto}
+@media (prefers-reduced-motion:reduce){.view:not([hidden]),.tp:not([hidden]),#app.cn-in{animation:none!important}}
