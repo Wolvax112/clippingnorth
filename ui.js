@@ -2,7 +2,7 @@
 (() => {
   const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
   if (!document.querySelector('link[href*="family=Archivo"]')) addCss('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
-  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=9');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=10');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -122,6 +122,7 @@
   /* Interaction layer: tilt, live clip clock, scroll moments */
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   function tilt(el, max) {
+    return; // calm iOS-style hover: no tilt
     if (el.dataset.tilt || reduce || !fine) return; el.dataset.tilt = '1';
     el.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -207,13 +208,14 @@
     }, 2400);
   }
   document.addEventListener('pointerdown', e => {
-    const b = e.target.closest('.btn'); if (!b || reduce) return;
+    const b = null; if (!b) return; // no ripple
     const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
     const w = document.createElement('span'); w.className = 'cn-ripple';
     w.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
     b.appendChild(w); setTimeout(() => w.remove(), 600);
   });
   function magnets() {
+    return; // no magnetic buttons
     if (reduce || !fine) return;
     $$('#v-home .ctas .btn, .bhero .btn').forEach(b => {
       if (b.dataset.mag) return; b.dataset.mag = '1';
