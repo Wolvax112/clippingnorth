@@ -306,3 +306,21 @@ footer{background:transparent!important;border-top:1px solid color-mix(in srgb,v
   .nav a[href="#campaigns"]:hover,.nav a[href="#campaigns"][aria-current=page]{background:var(--acc);color:#fff!important;box-shadow:0 8px 24px -10px var(--acc)}
   .nav a[href="#campaigns"]::after{display:none}
 }
+
+/* calm, iOS-like hover */
+.btn,.btn.p,.btn.g{transition:background-color .2s ease,opacity .2s ease,transform .2s cubic-bezier(.25,.1,.25,1),box-shadow .2s ease!important;translate:none!important}
+.btn:hover,.btn.p:hover,.btn.g:hover{transform:none!important}
+.btn.p:hover{filter:brightness(1.06);box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 60%,#fff) inset,0 8px 24px -10px var(--acc)!important}
+.btn:active,.btn.p:active,.btn.g:active{transform:scale(.97)!important;opacity:.85;transition-duration:.1s!important}
+.cc,.cn-clip{transform:none!important;transition:box-shadow .25s ease,border-color .25s ease!important}
+.cc:hover{box-shadow:0 12px 30px -18px rgba(0,0,0,.45)!important}
+.cc:active{transform:scale(.985)!important}
+.cc::after,.banner::after{display:none!important}
+.cc .meta::after{transition:opacity .25s ease!important;transform:none!important}
+.cn-ripple{display:none!important}
+.flt button:active,.chips button:active,.seg button:active,.railnav button:active,#cn-bnav a:active{transform:scale(.96)!important}
+.nav a[href="#campaigns"]{transition:background-color .2s ease,color .2s ease!important}
+.nav a[href="#campaigns"]:hover{box-shadow:none!important}
+.cn-theme:hover svg{transform:none!important}
+.me:hover .av{transform:none!important}
+.li:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
