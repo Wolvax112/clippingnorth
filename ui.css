@@ -324,3 +324,43 @@ footer{background:transparent!important;border-top:1px solid color-mix(in srgb,v
 .cn-theme:hover svg{transform:none!important}
 .me:hover .av{transform:none!important}
 .li:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+
+/* type + hover polish (Geist) */
+:root{--f:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif}
+html body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:"ss01","cv11"}
+h1,h2,h3,h4,.hero.cn-h h1,.cn-clip .g,.stats b,.kpis b{font-stretch:100%!important;font-weight:700!important;letter-spacing:-.045em!important;line-height:1!important}
+.hero.cn-h h1{font-size:clamp(48px,7.2vw,104px)!important;letter-spacing:-.055em!important;line-height:.95!important}
+.app h1,.bhero h1{letter-spacing:-.05em!important}
+h3,h4{letter-spacing:-.03em!important}
+p,.lead,.note,li{letter-spacing:-.005em}
+.lead{font-weight:400!important;color:var(--mute)}
+.logo,.logo span{font-weight:700!important;letter-spacing:-.03em!important;font-stretch:100%!important}
+.btn,.tabs button,.ptabs button,.seg button,.flt button,.chips button,.cc .meta b,.ptag,.num,.faq summary,.seg.big button{font-stretch:100%!important;letter-spacing:-.01em!important}
+.btn{font-weight:600!important;border-radius:999px!important}
+.btn.p{background:var(--acc)!important;box-shadow:none!important;filter:none}
+.btn.p:hover{filter:none!important;background:color-mix(in srgb,var(--acc) 88%,#fff)!important;box-shadow:none!important}
+.btn.g{border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)!important;background:transparent!important;color:var(--ink)!important}
+.btn.g:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)!important;color:var(--ink)!important}
+.stats b,.kpis b,.cn-clip .pay,.cn-ticker a b,.payout .n,.est b,.hidd .amt{font-variant-numeric:tabular-nums}
+/* nav: quiet links, one clear Campaigns pill */
+.nav a{font-weight:500!important;transition:color .2s ease!important}
+.nav a::after{display:none!important}
+.nav a:hover{color:var(--ink)!important}
+.nav a[aria-current=page]:not([href="#campaigns"]){color:var(--ink)!important}
+@media(min-width:861px){
+  .nav a[href="#campaigns"]{font-size:15.5px!important;font-weight:600!important;letter-spacing:-.01em!important;padding:10px 22px!important;border:0!important;background:var(--ink)!important;color:var(--bg)!important;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 20px -8px color-mix(in srgb,var(--ink) 45%,transparent)!important;transition:transform .2s cubic-bezier(.25,.1,.25,1),opacity .2s ease,box-shadow .25s ease!important}
+  .nav a[href="#campaigns"]:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 26px -8px color-mix(in srgb,var(--ink) 55%,transparent)!important;background:var(--ink)!important;color:var(--bg)!important}
+  .nav a[href="#campaigns"]:active{transform:scale(.97);opacity:.9}
+  .nav a[href="#campaigns"][aria-current=page]{background:var(--ink)!important;color:var(--bg)!important}
+}
+/* cards & lists: soft, no jumps */
+.cc,.card{transition:border-color .25s ease,box-shadow .25s ease,background-color .25s ease!important}
+.cc:hover{border-color:color-mix(in srgb,var(--ink) 22%,transparent)!important;box-shadow:0 16px 40px -24px rgba(0,0,0,.5)!important}
+.cc .meta::after{font-weight:600!important;color:var(--ink)!important;opacity:0}
+.cc:hover .meta::after{opacity:.7}
+.tabs button:hover,.ptabs button:hover{color:var(--ink)!important}
+.flt button,.chips button{font-weight:500!important}
+.flt button:hover,.chips button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)!important;border-color:color-mix(in srgb,var(--ink) 18%,transparent)!important}
+.flt button[aria-pressed=true]:hover,.chips button[aria-pressed=true]:hover{background:var(--ink)!important}
+footer a:hover,.more:hover{color:var(--ink)!important}
+.faq summary{font-weight:600!important}.faq summary:hover{color:var(--ink)!important;opacity:.75}
