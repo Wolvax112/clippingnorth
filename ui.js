@@ -2,7 +2,7 @@
 (() => {
   const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
   if (!document.querySelector('link[href*="family=Archivo"]')) addCss('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
-  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=5');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=6');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,7 +34,7 @@
   }
   document.addEventListener('cn-confetti', confetti);
   let lastToast = '';
-  const watchToast = () => { const t = $('#toast'); if (!t || t.style.display === 'none') { lastToast = ''; return; } if (t.textContent !== lastToast) { lastToast = t.textContent; if (/Welcome|Application sent|on its way to your bank/.test(lastToast)) confetti(); } };
+  const watchToast = () => { const t = $('#toast'); if (!t || t.style.display === 'none') { lastToast = ''; return; } if (t.textContent !== lastToast) { lastToast = t.textContent; if (/Welcome|Application sent|on its way to your bank|You joined the campaign/.test(lastToast)) confetti(); } };
 
   /* Home: left headline + a clip */
   function home() {
@@ -191,9 +191,46 @@
   addEventListener('resize', bars);
   addEventListener('scroll', () => { const h = $('header'); if (h) h.classList.toggle('cn-scrolled', scrollY > 4); }, { passive: true });
 
+  /* More life: rotating game word, ripple, magnetic buttons, progress bar, spotlight */
+  const WORDS = ['games.', 'Roblox.', 'Fortnite.', 'Minecraft.', 'indie games.'];
+  let rotT = null;
+  function rotator() {
+    const h = $('#v-home .hero h1'); if (!h || h.dataset.rot) return; h.dataset.rot = '1';
+    h.innerHTML = 'Get paid to <span class="cn-nb">clip <span class="cn-rot">games.</span></span>';
+    if (reduce) return;
+    const el = h.querySelector('.cn-rot'); let i = 0;
+    clearInterval(rotT);
+    rotT = setInterval(() => {
+      if (document.hidden) return;
+      el.classList.add('out');
+      setTimeout(() => { i = (i + 1) % WORDS.length; el.textContent = WORDS[i]; el.classList.remove('out'); el.classList.add('in'); setTimeout(() => el.classList.remove('in'), 20); }, 260);
+    }, 2400);
+  }
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.btn'); if (!b || reduce) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+    const w = document.createElement('span'); w.className = 'cn-ripple';
+    w.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    b.appendChild(w); setTimeout(() => w.remove(), 600);
+  });
+  function magnets() {
+    if (reduce || !fine) return;
+    $('#v-home .ctas .btn, .bhero .btn').forEach(b => {
+      if (b.dataset.mag) return; b.dataset.mag = '1';
+      b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .18}px ${(e.clientY - r.top - r.height / 2) * .25}px`; });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    });
+  }
+  const prog = document.createElement('div'); prog.id = 'cn-prog'; document.body.appendChild(prog);
+  addEventListener('scroll', () => { const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; }, { passive: true });
+  if (fine && !reduce) addEventListener('pointermove', e => {
+    const h = $('#v-home .hero'); if (!h || h.closest('[hidden]')) return;
+    const r = h.getBoundingClientRect(); h.style.setProperty('--sx', e.clientX - r.left + 'px'); h.style.setProperty('--sy', e.clientY - r.top + 'px');
+  }, { passive: true });
+
   /* Run after each re-render */
   let q = false;
-  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); fx(); bars(); onScroll(); }); };
+  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); fx(); bars(); rotator(); magnets(); onScroll(); }); };
   new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const tEl = $('#toast'); if (tEl) new MutationObserver(watchToast).observe(tEl, { attributes: true, childList: true, characterData: true, subtree: true });
   loadCamps().then(() => { const h = $('#v-home .hero'); if (h) h.dataset.ui = ''; tick(); });
