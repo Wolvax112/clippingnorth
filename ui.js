@@ -2,7 +2,7 @@
 (() => {
   const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
   if (!document.querySelector('link[href*="family=Archivo"]')) addCss('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
-  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=6');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=7');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16,7 +16,7 @@
   /* Tema */
   const SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   const MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
-  try { const t = localStorage.getItem('cn-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  try { document.documentElement.dataset.theme = localStorage.getItem('cn-theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   const themeIcon = () => (document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches)) ? SUN : MOON;
 
   /* Step line follows scroll */
@@ -228,9 +228,27 @@
     const r = h.getBoundingClientRect(); h.style.setProperty('--sx', e.clientX - r.left + 'px'); h.style.setProperty('--sy', e.clientY - r.top + 'px');
   }, { passive: true });
 
+  /* Bottom navigation on phones */
+  const IC = {
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    camps: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    dash: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'
+  };
+  const bn = document.createElement('nav'); bn.id = 'cn-bnav'; bn.setAttribute('aria-label', 'Main');
+  document.body.appendChild(bn);
+  function bnav() {
+    const inn = !!$('#right .me');
+    const items = [['', 'Home', 'home'], ['campaigns', 'Campaigns', 'camps'], inn ? ['panel', 'Dashboard', 'dash'] : ['login', 'Log in', 'dash'], inn ? ['profile', 'Profile', 'user'] : ['signup', 'Sign up', 'user']];
+    const h = location.hash.slice(1), cur = h.startsWith('k-') ? 'campaigns' : h === 'new-campaign' ? 'panel' : h;
+    const html = items.map(([k, t, i]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[i]}</svg><span>${t}</span></a>`).join('');
+    if (bn.innerHTML !== html) bn.innerHTML = html;
+  }
+  addEventListener('hashchange', bnav);
+
   /* Run after each re-render */
   let q = false;
-  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); fx(); bars(); rotator(); magnets(); onScroll(); }); };
+  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); fx(); bars(); rotator(); magnets(); bnav(); onScroll(); }); };
   new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const tEl = $('#toast'); if (tEl) new MutationObserver(watchToast).observe(tEl, { attributes: true, childList: true, characterData: true, subtree: true });
   loadCamps().then(() => { const h = $('#v-home .hero'); if (h) h.dataset.ui = ''; tick(); });
