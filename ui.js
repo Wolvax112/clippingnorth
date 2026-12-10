@@ -2,7 +2,7 @@
 (() => {
   const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
   if (!document.querySelector('link[href*="family=Archivo"]')) addCss('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
-  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=4');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=5');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -171,9 +171,29 @@
   const appEl = $('#app');
   if (appEl && !reduce) new MutationObserver(() => { appEl.classList.remove('cn-in'); void appEl.offsetWidth; appEl.classList.add('cn-in'); }).observe(appEl, { childList: true });
 
+  /* Sliding tab indicator and header shadow */
+  const barPos = {};
+  function bars() {
+    $('.tabs, .ptabs').forEach(t => {
+      const key = t.classList.contains('ptabs') ? 'p' : 't';
+      let b = t.querySelector(':scope > .cn-bar');
+      const s = t.querySelector('button[aria-selected=true]'); if (!s) return;
+      const to = [s.offsetLeft, s.offsetWidth];
+      if (!b) {
+        b = document.createElement('i'); b.className = 'cn-bar'; t.appendChild(b); t.classList.add('cn-ind');
+        const from = barPos[key] || to; b.style.left = from[0] + 'px'; b.style.width = from[1] + 'px';
+        requestAnimationFrame(() => requestAnimationFrame(() => { b.style.left = to[0] + 'px'; b.style.width = to[1] + 'px'; }));
+      } else { b.style.left = to[0] + 'px'; b.style.width = to[1] + 'px'; }
+      barPos[key] = to;
+    });
+  }
+  document.addEventListener('click', e => { if (e.target.closest('.tabs button, .ptabs button')) requestAnimationFrame(bars); });
+  addEventListener('resize', bars);
+  addEventListener('scroll', () => { const h = $('header'); if (h) h.classList.toggle('cn-scrolled', scrollY > 4); }, { passive: true });
+
   /* Run after each re-render */
   let q = false;
-  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); fx(); onScroll(); }); };
+  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); fx(); bars(); onScroll(); }); };
   new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const tEl = $('#toast'); if (tEl) new MutationObserver(watchToast).observe(tEl, { attributes: true, childList: true, characterData: true, subtree: true });
   loadCamps().then(() => { const h = $('#v-home .hero'); if (h) h.dataset.ui = ''; tick(); });
