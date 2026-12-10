@@ -2,7 +2,7 @@
 (() => {
   const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
   if (!document.querySelector('link[href*="family=Archivo"]')) addCss('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
-  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=7');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=8');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -149,22 +149,22 @@
     c.querySelectorAll('.cuts span').forEach((x, i) => x.classList.toggle('on', i === (p < .33 ? 0 : p < .66 ? 1 : 2)));
   }, 250);
   function fx() {
-    $('.cc, .banner').forEach(el => tilt(el, 7));
+    $$('.cc').forEach(el => tilt(el, 7));
     const clip = $('.cn-clip'); if (clip) tilt(clip, 10);
     // stats count up
-    $('.stats b').forEach(b => once(b, () => {
+    $$('.stats b').forEach(b => once(b, () => {
       const m = b.textContent.match(/^(\d+)(.*)$/); if (!m || +m[1] === 0) return;
       countTo(b, +m[1], v => Math.round(v) + m[2], 900);
     }));
     // step 2: review flips to approved
-    const st = $('.how .step');
+    const st = $$('.how .step');
     if (st[1]) once(st[1], () => setTimeout(() => { const t = st[1].querySelector('.tag.w'); if (t) { t.className = 'tag ok cn-pop'; t.textContent = 'Approved'; } }, 900));
     // step 3: balance counts up
-    if (st[2]) once(st[2], () => { const b = [...st[2].querySelectorAll('.card div')].find(d => /SEK/.test(d.textContent) && !d.children.length); if (b) countTo(b, 1480, v => num(v) + ' SEK', 1300); });
+    if (st[2]) once(st[2], () => { const b = [...st[2].querySelectorAll('.card div')].find(d => /SEK/.test(d.textContent) && !d.children.length); if (b) countTo(b, 1480, v => num(v) + '\u00a0SEK', 1300); });
     // campaign page: drop the game card when it only repeats the cover
-    $('#app .game').forEach(g => { const t = g.children[1]; if (t && !t.textContent.trim()) g.remove(); });
+    $$('#app .game').forEach(g => { const t = g.children[1]; if (t && !t.textContent.trim()) g.remove(); });
     // step 1 mock: join button gives feedback before navigating
-    $('.how .step:first-child .btn.p').forEach(b => { if (b.dataset.j) return; b.dataset.j = '1'; b.addEventListener('click', e => { if (b.dataset.done) return; e.preventDefault(); b.dataset.done = '1'; b.textContent = 'Joined ✓'; b.classList.add('cn-pop'); setTimeout(() => { location.hash = 'campaigns'; }, 700); }); });
+    $$('.how .step:first-child .btn.p').forEach(b => { if (b.dataset.j) return; b.dataset.j = '1'; b.addEventListener('click', e => { if (b.dataset.done) return; e.preventDefault(); b.dataset.done = '1'; b.textContent = 'Joined ✓'; b.classList.add('cn-pop'); setTimeout(() => { location.hash = 'campaigns'; }, 700); }); });
   }
 
   /* Page and tab changes fade in */
@@ -174,7 +174,7 @@
   /* Sliding tab indicator and header shadow */
   const barPos = {};
   function bars() {
-    $('.tabs, .ptabs').forEach(t => {
+    $$('.tabs, .ptabs').forEach(t => {
       const key = t.classList.contains('ptabs') ? 'p' : 't';
       let b = t.querySelector(':scope > .cn-bar');
       const s = t.querySelector('button[aria-selected=true]'); if (!s) return;
@@ -215,7 +215,7 @@
   });
   function magnets() {
     if (reduce || !fine) return;
-    $('#v-home .ctas .btn, .bhero .btn').forEach(b => {
+    $$('#v-home .ctas .btn, .bhero .btn').forEach(b => {
       if (b.dataset.mag) return; b.dataset.mag = '1';
       b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .18}px ${(e.clientY - r.top - r.height / 2) * .25}px`; });
       b.addEventListener('pointerleave', () => { b.style.translate = ''; });
@@ -246,9 +246,37 @@
   }
   addEventListener('hashchange', bnav);
 
+  /* Find rail: centre card big, neighbours smaller */
+  function coverflow() {
+    const r = $('#rail'); if (!r) return;
+    const cards = [...r.children]; if (!cards.length) return;
+    const upd = () => {
+      const c = r.getBoundingClientRect(), mid = c.left + c.width / 2;
+      cards.forEach(el => {
+        const b = el.getBoundingClientRect(), d = Math.min(1, Math.abs(b.left + b.width / 2 - mid) / b.width);
+        el.style.setProperty('--cf', (1 - d * .18).toFixed(3));
+        el.style.opacity = (1 - d * .45).toFixed(3);
+        el.classList.toggle('cn-mid', d < .3);
+      });
+    };
+    if (!r.dataset.cf) {
+      r.dataset.cf = '1';
+      r.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+      ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => r.addEventListener(ev, () => { r.dataset.touched = '1'; }, { passive: true }));
+      ['#rp', '#rn'].forEach(id => { const b = $(id); if (b) b.addEventListener('click', () => { r.dataset.touched = '1'; }); });
+      addEventListener('resize', upd);
+      [300, 900, 2000].forEach(t => setTimeout(coverflow, t));
+    }
+    if (!r.dataset.touched) {
+      const start = cards[Math.min(1, cards.length - 1)];
+      r.scrollLeft = start.offsetLeft - (r.clientWidth - start.offsetWidth) / 2;
+    }
+    upd();
+  }
+
   /* Run after each re-render */
   let q = false;
-  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); fx(); bars(); rotator(); magnets(); bnav(); onScroll(); }); };
+  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); fx(); bars(); rotator(); magnets(); bnav(); coverflow(); onScroll(); }); };
   new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const tEl = $('#toast'); if (tEl) new MutationObserver(watchToast).observe(tEl, { attributes: true, childList: true, characterData: true, subtree: true });
   loadCamps().then(() => { const h = $('#v-home .hero'); if (h) h.dataset.ui = ''; tick(); });
