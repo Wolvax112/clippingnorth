@@ -2,7 +2,7 @@
 (() => {
   const addCss = h => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); };
   if (!document.querySelector('link[href*="family=Geist"]')) addCss('https://fonts.googleapis.com/css2?family=Geist:wght@300..800&display=swap');
-  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=12');
+  if (!document.querySelector('link[href^="ui.css"]')) addCss('ui.css?v=13');
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -240,7 +240,7 @@
   const bn = document.createElement('nav'); bn.id = 'cn-bnav'; bn.setAttribute('aria-label', 'Main');
   document.body.appendChild(bn);
   function bnav() {
-    const inn = !!$('#right .me');
+    const inn = !!$('#right .me, #right .cn-pm');
     const items = [['', 'Home', 'home'], ['campaigns', 'Campaigns', 'camps'], inn ? ['panel', 'Dashboard', 'dash'] : ['login', 'Log in', 'dash'], inn ? ['profile', 'Profile', 'user'] : ['signup', 'Sign up', 'user']];
     const h = location.hash.slice(1), cur = h.startsWith('k-') ? 'campaigns' : h === 'new-campaign' ? 'panel' : h;
     const html = items.map(([k, t, i]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[i]}</svg><span>${t}</span></a>`).join('');
@@ -276,9 +276,44 @@
     upd();
   }
 
+  /* Profile dropdown in the header */
+  const CHEV = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  const MI = {
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    dash: '<path d="M4 20V10M10 20V4M16 20v-7"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+    out: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'
+  };
+  const mi = (k, t) => `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${MI[k]}</svg><span>${t}</span>`;
+  function profileMenu() {
+    const right = $('#right'); if (!right) return;
+    const me = right.querySelector(':scope > a.me'); const out = right.querySelector(':scope > a[data-out]');
+    if (!me || !out) return;
+    const wrap = document.createElement('div'); wrap.className = 'cn-pm';
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cn-pm-btn'; btn.setAttribute('aria-haspopup', 'menu'); btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = me.innerHTML + `<i class="chev">${CHEV}</i>`;
+    const menu = document.createElement('div'); menu.className = 'cn-pm-menu'; menu.setAttribute('role', 'menu');
+    const name = (me.querySelector('span:not(.av)') || {}).textContent || '';
+    menu.innerHTML = `<div class="hd">${me.querySelector('.av') ? me.querySelector('.av').outerHTML : ''}<div><b>${esc(name)}</b><small>Signed in</small></div></div>
+      <a role="menuitem" href="#profile">${mi('user', 'My profile')}</a>
+      <a role="menuitem" href="#panel">${mi('dash', 'Dashboard')}</a>
+      <a role="menuitem" href="#profile" data-settings>${mi('gear', 'Settings')}</a>
+      <a role="menuitem" href="mailto:hej@clippingnorth.com?subject=ClippingNorth%20support">${mi('help', 'Support')}</a>
+      <hr>`;
+    out.className = 'cn-pm-out'; out.setAttribute('role', 'menuitem'); out.innerHTML = mi('out', 'Log out');
+    menu.appendChild(out);
+    wrap.append(btn, menu); me.replaceWith(wrap);
+    const set = o => { wrap.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); };
+    btn.onclick = e => { e.stopPropagation(); set(!wrap.classList.contains('open')); };
+    menu.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; set(false); if (a.hasAttribute('data-settings')) setTimeout(() => { const ed = $('#ed'); if (ed) ed.click(); }, 120); });
+    wrap.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    document.addEventListener('click', e => { if (!wrap.contains(e.target)) set(false); });
+  }
+
   /* Run after each re-render */
   let q = false;
-  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; headerBtns(); home(); calc(); fx(); bars(); rotator(); magnets(); bnav(); coverflow(); onScroll(); }); };
+  const tick = () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; profileMenu(); headerBtns(); home(); calc(); fx(); bars(); rotator(); magnets(); bnav(); coverflow(); onScroll(); }); };
   new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   const tEl = $('#toast'); if (tEl) new MutationObserver(watchToast).observe(tEl, { attributes: true, childList: true, characterData: true, subtree: true });
   loadCamps().then(() => { const h = $('#v-home .hero'); if (h) h.dataset.ui = ''; tick(); });
