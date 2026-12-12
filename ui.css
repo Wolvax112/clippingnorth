@@ -471,3 +471,10 @@ dialog[open]{animation:cnsheet .5s var(--ease)!important}
 .seg button[aria-pressed=true]{background:var(--glass-strong)!important;color:var(--ink)!important;box-shadow:var(--spec),0 4px 14px -6px rgba(0,0,0,.35)!important}
 .seg button:active{transform:scale(.97)}
 .empty{border:0!important;border-radius:24px!important;background:color-mix(in srgb,var(--ink) 4%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent)!important}
+
+/* ===== No shadows anywhere ===== */
+@layer noshadow{*,*::before,*::after{box-shadow:none!important}}
+header,.card,.cc,.kpis .card,.faq details,.res,.cn-calc,.btn.g,.flt button,.chips button,.flt select,.cn-pm-btn,.cn-pm-menu,.cn-kbtn,.cn-theme,#cn-k .bx,#dlg,#toast,#cn-bnav,.tabs,.ptabs,.seg,.cn-bar,.seg button[aria-pressed=true],.empty,.flt input,.form input,.form select,.form textarea,.paste,.adder{border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)!important}
+.flt button[aria-pressed=true],.chips button[aria-pressed=true],.kpis .hl{border-color:transparent!important}
+.flt input:focus,.form input:focus,.form select:focus,.form textarea:focus,.paste:focus-within,.adder:focus-within{border-color:var(--acc)!important;outline:none}
+:focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
